@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.DS_Store
+.data/
+.env*
+.vercel/
+localhost-3000-audit/
+migration/wordpress-public-snapshot-*/
+migration/*.md
+*.sqlite
+*.sqlite-*

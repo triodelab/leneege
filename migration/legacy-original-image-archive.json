@@ -1,0 +1,183 @@
+{
+  "source": "https://leneege.com/wp-json/wp/v2/media",
+  "reviewedAt": "2026-11-13T07:22:59.769150+00:00",
+  "method": "Download every remaining WordPress-listed image URL from the original host, preserving original bytes and path, without overwriting existing files.",
+  "candidateCount": 25,
+  "results": [
+    {
+      "url": "/wp-content/uploads/2022/10/2AD3EC6F-87A5-4D1C-B972-0F4F67659A8B.jpeg",
+      "status": "downloaded",
+      "bytes": 2475575,
+      "sha256": "52e1b2a893f8ea1abb7c8d5dc5f2d7861880927e5cd9ada7e9de8895a68ce22d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/BE22F50A-C550-43AA-89BA-8173E0C60BBF.jpeg",
+      "status": "downloaded",
+      "bytes": 2230595,
+      "sha256": "df1b97437f8170cac7178d5dff614b91d116c9d4452cb399a58c8614e7ee8840",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_1029.jpg",
+      "status": "downloaded",
+      "bytes": 2359880,
+      "sha256": "2df2688fedd7fb5f372691f7d8500c9308830cd20b64ca7b36ab35c853b960c9",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_1038.jpg",
+      "status": "downloaded",
+      "bytes": 2659016,
+      "sha256": "a6059e5031c2164adde61627cbf397ade8cda99210dbc9d0f57e0c5db99ffc3d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_1572.jpg",
+      "status": "downloaded",
+      "bytes": 2908922,
+      "sha256": "033f59ce16c9a829d3d8d3d4281d9d8d25c1cf2898c45c6a81158029e5a11a59",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_1790.jpg",
+      "status": "downloaded",
+      "bytes": 5660859,
+      "sha256": "5dc5489b64e0004a345394919bc0a40d88d1190edf63c49d86366bf9a991bc07",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_1853.JPG.jpg",
+      "status": "downloaded",
+      "bytes": 2301499,
+      "sha256": "ffe4543c4fb05c6de39574290a9fd3cc46309768bc261210ec568bdeb68386e0",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_3052.jpeg",
+      "status": "downloaded",
+      "bytes": 1295709,
+      "sha256": "2270da562174aa1cb7ccd00f159a18a26fefe73dadb88ee4c272d876afb48e80",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_3377.jpeg",
+      "status": "downloaded",
+      "bytes": 711217,
+      "sha256": "6b8861d28b9e095a8d6122705914156fb1dfd74e24cc097ab39beffec6e1466d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_4304.jpeg",
+      "status": "downloaded",
+      "bytes": 1381322,
+      "sha256": "e42e5ea26e33287075fc50fadc6776d1e5a27dc6995ad7b7a340b3f40251ccb7",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_4312.jpg",
+      "status": "downloaded",
+      "bytes": 1308756,
+      "sha256": "0f94b6143ac4608ee115ee8b0a194b97039d84ede049920740bcbe55acfaeb39",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_4340.jpg",
+      "status": "downloaded",
+      "bytes": 1209093,
+      "sha256": "b08696a895734b1110615a0bafac0052f82366ffb554396f29d3f2bb9c6f1e17",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_4926.jpg",
+      "status": "downloaded",
+      "bytes": 1263653,
+      "sha256": "d781e32d3d39a7be9dc8a3bfe30886a1fa2e55b384c0bf619d53eac569db1eca",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_5548.jpg",
+      "status": "downloaded",
+      "bytes": 1493884,
+      "sha256": "f48fad6949ca4a0c0fedfec7047ac4a7d979d4a037e6733f7ce2d8e9284113ee",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_6172.jpg",
+      "status": "downloaded",
+      "bytes": 1965722,
+      "sha256": "f2bd726080cf74092ab2543dfed95d6060175da5eaa25c2215952e1dee42525e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_6534.jpg",
+      "status": "downloaded",
+      "bytes": 1233358,
+      "sha256": "aeb87b3fd8bd7595da3a6dd7574dd831f662ac02d38dc5fc0ab6b95e9d104298",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_8136.jpg",
+      "status": "downloaded",
+      "bytes": 3264268,
+      "sha256": "94e0cecf00edbae684de456b1fdb15c0d9568feaab2e92bac7b9f60599cf5613",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_8282.jpg",
+      "status": "downloaded",
+      "bytes": 176568,
+      "sha256": "1fb30967a40235ca76afcbf21335e0ecf5d150d2e07f4f7d95c8abc07b3c15ec",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_8284.jpg",
+      "status": "downloaded",
+      "bytes": 185722,
+      "sha256": "9c7711805d18898058d9f729069c5e8422d451a0e71ebc06b124e6c7a757cb94",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/IMG_8286.jpg",
+      "status": "downloaded",
+      "bytes": 201545,
+      "sha256": "451d88b3334c09a234111d7eebb3bf3b2bee79b784a045f7c1d03b4a76bf9271",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/pexels-elina-fairytale-3865793.jpg",
+      "status": "downloaded",
+      "bytes": 2017685,
+      "sha256": "aa7627a2cb912cdea034d72a6e411c4cbfa6d4a0c5832ef7ed62e8ca2152f1bc",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2022/10/pexels-elina-fairytale-3865796.jpg",
+      "status": "downloaded",
+      "bytes": 2198551,
+      "sha256": "ebc5e8a14470dd912aa40bbcddbd50c8cf270014fcb509c83e3073e726fd43e2",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2023/06/2A044908-F76E-4CBD-82AC-6BCB4AD0A813.jpg",
+      "status": "downloaded",
+      "bytes": 1140973,
+      "sha256": "d453659ffc1ebb54a05736c7e6fc09985715a4dee6a7dd1738b76ba7ad56ef65",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2023/06/IMG_7410.jpeg",
+      "status": "downloaded",
+      "bytes": 1347068,
+      "sha256": "8609053c506821ea6b3bab86eda0f2e57c6e3eaf72de9ca95c8a159cdccc0ce0",
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "/wp-content/uploads/2026/09/leneege-blog-featured-image-upload.jpg",
+      "status": "downloaded",
+      "bytes": 1795093,
+      "sha256": "7427a55a4ae306c5ab2f61fbaccc86d0170989c8edfcbe0a0df3e68220b7b134",
+      "contentType": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "message": "Vi bruger cookies på vores hjemmeside for at give dig den mest relevante oplevelse ved at huske dine præferencer og gentagne besøg. Ved at klikke på \"Accepter alle\", giver du samtykke til brugen af ​​ALLE cookies. Du kan dog besøge \"Cookieindstillinger\" for at give et kontrolleret samtykke.",
+  "overview": "Denne hjemmeside bruger cookies til at forbedre din oplevelse, mens du navigerer gennem hjemmesiden. Ud af disse bliver de cookies, der er kategoriseret som nødvendige, gemt i din browser, da de er essentielle for, at hjemmesidens grundlæggende funktioner fungerer. Vi bruger også tredjepartscookies, der hjælper os med at analysere og forstå, hvordan du bruger denne hjemmeside. Disse cookies vil kun blive gemt i din browser med dit samtykke. Du har også mulighed for at fravælge disse cookies. Men fravalg af nogle af disse cookies kan påvirke din browseroplevelse.",
+  "categories": [
+    [
+      "Funktionelle",
+      "Funktionelle cookies hjælper med at udføre visse funktioner som at dele indholdet af webstedet på sociale medieplatforme, indsamle feedback og andre tredjepartsfunktioner."
+    ],
+    [
+      "Præstation",
+      "Præstationscookies bruges til at forstå og analysere de vigtigste præstationsindekser på webstedet, hvilket hjælper med at levere en bedre brugeroplevelse for de besøgende."
+    ],
+    [
+      "Analytisk",
+      "Analytiske cookies bruges til at forstå, hvordan besøgende interagerer med hjemmesiden. Disse cookies hjælper med at give oplysninger om målinger, antallet af besøgende, afvisningsprocent, trafikkilde osv."
+    ],
+    [
+      "Reklame",
+      "Annoncecookies bruges til at give besøgende relevante annoncer og marketingkampagner. Disse cookies sporer besøgende på tværs af websteder og indsamler oplysninger for at levere tilpassede annoncer."
+    ],
+    [
+      "Andre",
+      "Andre ikke-kategoriserede cookies er dem, der analyseres og endnu ikke er klassificeret i en kategori."
+    ],
+    [
+      "Nødvendige",
+      "Nødvendige cookies er helt afgørende for, at hjemmesiden fungerer korrekt. Disse cookies sikrer grundlæggende funktionaliteter og sikkerhedsfunktioner på webstedet, anonymt."
+    ]
+  ]
+}

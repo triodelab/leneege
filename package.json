@@ -1,0 +1,32 @@
+{
+  "name": "leneege",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "submissions": "node --env-file-if-exists=.env.local scripts/submissions.js",
+    "test": "node --test test/*.test.mjs",
+    "check:migration": "node scripts/check-migration.mjs",
+    "css:reference": "node scripts/prune-reference-css.mjs",
+    "css:blocks": "node scripts/trim-wordpress-blocks.mjs",
+    "css:routes": "node scripts/build-route-styles.mjs",
+    "predev": "npm run css:reference && npm run css:blocks && npm run css:routes",
+    "prebuild": "npm run css:reference && npm run css:blocks && npm run css:routes"
+  },
+  "type": "module",
+  "dependencies": {
+    "@vercel/functions": "^3.11.4",
+    "next": "^16.4.5",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.32"
+  }
+}

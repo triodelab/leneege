@@ -1,0 +1,9 @@
+.env*
+.data/
+.next/
+node_modules/
+localhost-3000-audit/
+migration/wordpress-public-snapshot-*/
+*.sqlite
+*.sqlite-*
+*.sql.gz
