@@ -62,19 +62,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   }
 }
 
-/* Fade a backdrop around the headline to preserve contrast over the photo. */
-.elementor-71 .elementor-element.elementor-element-56432a5 { overflow: clip; }
-.elementor-71 .elementor-element.elementor-element-ec90922 > .elementor-widget-container {
-  position: relative;
-  isolation: isolate;
+/* Let the original photo fill the first viewport behind the navigation. */
+body.home .hero-offset { display: none; }
+.elementor-71 .elementor-element.elementor-element-56432a5 {
+  margin-top: 0;
+  min-height: 100vh;
+  min-height: 100svh;
 }
-.elementor-71 .elementor-element.elementor-element-ec90922 > .elementor-widget-container::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -55px -260px -100px;
-  pointer-events: none;
-  background: radial-gradient(ellipse closest-side at center, rgb(0 0 0 / 70%) 0%, rgb(0 0 0 / 70%) 50%, transparent 100%);
+.elementor-71 .elementor-element.elementor-element-56432a5 > .elementor-container {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.elementor-71 .elementor-element.elementor-element-ec90922 .elementor-heading-title {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 75%), 0 3px 12px rgb(0 0 0 / 45%);
 }
 
 /* Scale the original headline gently on narrower screens. */
@@ -106,7 +106,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   }
 }
 
-/* Treatment cards keep their original appearance; only the overlay fades. */
+/* Restore the original card title lift and underline without layout animation. */
 .elementor-widget-mfn_trailer_box .trailer_box:hover .desc :is(h2, .subtitle) { bottom: 0; }
 .elementor-widget-mfn_trailer_box .trailer_box:hover .desc .line { width: 0; }
 .elementor-widget-mfn_trailer_box .trailer_box .desc :is(h2, .subtitle, .line) { transition: none; }
@@ -116,6 +116,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .elementor-widget-mfn_trailer_box .trailer_box a::after { transition: opacity 160ms ease; }
   .elementor-widget-mfn_trailer_box .trailer_box:hover a::after { opacity: 1; }
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .elementor-widget-mfn_trailer_box .trailer_box .desc :is(h2, .subtitle) { transition: transform 300ms ease-in-out; }
+  .elementor-widget-mfn_trailer_box .trailer_box .desc .line {
+    width: 60%;
+    transform: scaleX(0);
+    transition: transform 300ms ease-in-out;
+  }
+  .elementor-widget-mfn_trailer_box .trailer_box:hover .desc h2 { transform: translateY(-20px); }
+  .elementor-widget-mfn_trailer_box .trailer_box:hover .desc .line { width: 60%; transform: scaleX(1); }
+}
+
+/* Elementor's original stretch script is absent; restore full-width page sections. */
+body.page-id-642 .section.the_content > .section_wrapper {
+  width: 100%;
+  max-width: none;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+body.page-id-642 .section.the_content .the_content_wrapper { width: 100%; margin-inline: 0; }
+.elementor-642 .leneege-page-title-overlay { width: max-content; max-width: calc(100% - 2rem); white-space: normal; }
 
 #cookie-law-info-bar {
   position: fixed;

@@ -16,6 +16,12 @@ export default {
         ],
       },
       {
+        // The public Vercel hostname is a review copy; the custom domain remains canonical.
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         // Generated stylesheet filenames include a hash of their contents.
         source: "/generated-css/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
