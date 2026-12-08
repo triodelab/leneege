@@ -56,9 +56,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     position: absolute;
     z-index: -1;
     inset: 0 0 auto;
-    height: 150px;
+    height: 110px;
     pointer-events: none;
-    background: linear-gradient(to bottom, rgb(0 0 0 / 42%) 0%, rgb(0 0 0 / 42%) 36%, transparent 100%);
+    background: linear-gradient(to bottom, rgb(0 0 0 / 22%) 0%, rgb(0 0 0 / 22%) 36%, transparent 100%);
   }
 }
 
@@ -74,7 +74,7 @@ body.home .hero-offset { display: none; }
   min-height: 100svh;
 }
 .elementor-71 .elementor-element.elementor-element-ec90922 .elementor-heading-title {
-  text-shadow: 0 1px 3px rgb(0 0 0 / 75%), 0 3px 12px rgb(0 0 0 / 45%);
+  text-shadow: none;
 }
 
 /* Scale the original headline gently on narrower screens. */
