@@ -1,4 +1,5 @@
 import { withPayload } from '@payloadcms/next/withPayload';
+import { payloadEnabled } from './cms/runtime.js';
 
 const nextConfig = {
   devIndicators: false,
@@ -52,7 +53,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      ...(process.env.NODE_ENV === 'production' ? [
+      ...(process.env.NODE_ENV === 'production' && !payloadEnabled() ? [
         { source: '/admin/:path*', destination: '/', permanent: false },
         { source: '/editor-preview/:path*', destination: '/', permanent: false },
       ] : []),

@@ -3,9 +3,10 @@ import { notFound } from 'next/navigation';
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import Preview from './preview';
+import { payloadEnabled } from '../../../../cms/runtime.js';
 export const dynamic = 'force-dynamic';
 export default async function Page() {
-  if (process.env.PAYLOAD_CONTENT_ENABLED !== 'true' || process.env.NODE_ENV === 'production') notFound();
+  if (!payloadEnabled()) notFound();
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: await headers() });
   if (!user) notFound();

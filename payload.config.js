@@ -1,9 +1,11 @@
 import { buildConfig } from 'payload';
 import { sqliteAdapter } from '@payloadcms/db-sqlite';
+import { postgresAdapter } from '@payloadcms/db-postgres';
 import { revalidatePath } from 'next/cache';
 import introDefaults from './app/content/home-intro.json' with { type: 'json' };
 
 const authenticated = ({ req }) => Boolean(req.user);
+const postgresUrl = process.env.LENEEGE_CMS_DATABASE_URL;
 
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || 'local-placeholder-configure-before-use',
@@ -14,7 +16,9 @@ export default buildConfig({
   routes: { api: '/api/payload' },
   // Schema changes are applied deliberately after a backup; automatic SQLite push
   // on every restart can fail on existing relationship indexes.
-  db: sqliteAdapter({ client: { url: process.env.PAYLOAD_DATABASE_URL || 'file:.data/payload.sqlite' }, push: process.env.PAYLOAD_SCHEMA_PUSH === 'true' }),
+  db: postgresUrl
+    ? postgresAdapter({ pool: { connectionString: postgresUrl, max: 3 }, push: false, migrationDir: './cms/migrations' })
+    : sqliteAdapter({ client: { url: process.env.PAYLOAD_DATABASE_URL || 'file:.data/payload.sqlite' }, push: process.env.PAYLOAD_SCHEMA_PUSH === 'true' }),
   typescript: { autoGenerate: false },
   collections: [{
     slug: 'editors', auth: true,

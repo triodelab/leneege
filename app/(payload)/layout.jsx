@@ -3,10 +3,11 @@ import '@payloadcms/next/css';
 import './studio.css';
 import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts';
 import { importMap } from './admin/importMap.js';
+import { payloadEnabled } from '../../cms/runtime.js';
 
 const serverFunction = async function (args) {
   'use server';
-  if (process.env.PAYLOAD_CONTENT_ENABLED !== 'true' || process.env.NODE_ENV === 'production') {
+  if (!payloadEnabled()) {
     throw new Error('Payload administration is disabled');
   }
   return handleServerFunctions({ ...args, config, importMap });

@@ -16,6 +16,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@payloadcms/db-postgres": "^3.96.0",
     "@payloadcms/db-sqlite": "^3.96.0",
     "@payloadcms/live-preview-react": "^3.96.0",
     "@payloadcms/next": "^3.96.0",
