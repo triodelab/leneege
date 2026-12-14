@@ -12,8 +12,10 @@ import { withFirstVisitValues } from "../consultation";
 import { canonicalUrl, HOME_DESCRIPTION, OG_IMAGE } from "../seo";
 import { businessSchema, serializeJsonLd } from "../../lib/business-schema";
 import { REVIEW_NOINDEX_PATHS } from "../indexing";
+import introDefaults from "../content/home-intro.json";
 
 export const dynamicParams = false;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return [{ slug: [] }, ...Object.keys(routes).map((path) => ({ slug: path.split("/") }))];
@@ -86,6 +88,16 @@ export default async function Page({ params }) {
     const html = withFirstVisitValues(await readFile(join(process.cwd(), "app", "content", page.file), "utf8"));
     content = <div id="Wrapper" tabIndex={-1} dangerouslySetInnerHTML={{ __html: html }} />;
   } else {
+    let intro = { heading: introDefaults.heading, ...Object.fromEntries(introDefaults.paragraphs.map((text, i) => [`paragraph${i + 1}`, text])) };
+    if (process.env.PAYLOAD_CONTENT_ENABLED === 'true' && process.env.NODE_ENV !== 'production') {
+      try {
+        const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@payload-config')]);
+        const payload = await getPayload({ config });
+        intro = await payload.findGlobal({ slug: 'forside-introduktion', depth: 0 });
+      } catch (error) {
+        console.error('Payload content unavailable:', error.message);
+      }
+    }
     preload("/media/fonts.gstatic.com/s/kronaone/v15/jAnEgHdjHcjgfIb1ZcUyNoWg_8a0Ww.woff2", {
       as: "font",
       type: "font/woff2",
@@ -94,7 +106,7 @@ export default async function Page({ params }) {
     content = (
       <div id="Wrapper">
         <div className="hero-offset" aria-hidden="true" />
-        <Homepage />
+        <Homepage intro={intro} />
       </div>
     );
   }

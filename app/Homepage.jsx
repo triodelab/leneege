@@ -1,6 +1,10 @@
-export default function Homepage() {
+import CredentialMarquee from "./CredentialMarquee";
+import IntroScrollAnimation from "./IntroScrollAnimation";
+
+export default function Homepage({ intro, visualPreview = false }) {
   return (
     <main data-elementor-type={"wp-page"} data-elementor-id={"71"} className={"elementor elementor-71"} id={"main"}>
+      <IntroScrollAnimation />
       <section className={"elementor-section elementor-top-section elementor-element elementor-element-56432a5 elementor-section-height-min-height elementor-section-boxed elementor-section-height-default elementor-section-items-middle"} data-id={"56432a5"} data-e-type={"section"}>
         <div className={"elementor-background-overlay"} />
         <div className={"elementor-container elementor-column-gap-default"}>
@@ -56,16 +60,16 @@ export default function Homepage() {
             <div className={"elementor-widget-wrap elementor-element-populated"}>
               <div className={"elementor-element elementor-element-137f9bd elementor-widget elementor-widget-text-editor"} data-id={"137f9bd"} data-e-type={"widget"}>
                 <div className={"elementor-widget-container"}>
-                  <h2>{"Forandring starter altid i kroppen"}</h2>
+                  <h2 data-visual-field={visualPreview ? 'heading' : undefined}>{intro.heading}{visualPreview && <span className="lene-note-anchor" data-note-anchor="heading" />}</h2>
                   {" "}
                 </div>
               </div>
               <div className={"elementor-element elementor-element-941a239 elementor-widget elementor-widget-text-editor"} data-id={"941a239"} data-e-type={"widget"}>
                 <div className={"elementor-widget-container"}>
-                  <p>{"Krop, nervesystem og psyke hænger sammen. Når kroppen reagerer med smerter, uro, stress, søvnproblemer eller andre belastningssymptomer, kan det være svært at forstå, hvad der egentlig foregår. Kroppen kan fortsætte med at være i alarmberedskab, også når det, der oprindeligt satte reaktionen i gang, er overstået."}</p>
-                  <p>{"Jeg arbejder med kroppen som en vigtig adgang til at forstå og forandre det, der sker mellem krop, nervesystem og psyke. Min tilgang er kropsligt funderet, traumebevidst og med respekt for det enkelte menneskes tempo, grænser og forudsætninger."}</p>
-                  <p>{"Jeg er uddannet psykomotorisk terapeut og kropsterapeut og har gennem mange års arbejde videreuddannet mig inden for blandt andet chok og traumer, Somatic Experiencing®, psykoterapi og åndedrætsterapi. Jeg har erfaring med blandt andet stress, angst og uro, søvnproblemer, smerter, belastningsreaktioner og traumer."}</p>
-                  <p>{"For mig handler behandling ikke om at presse kroppen til at give slip, men om at skabe betingelser, hvor kroppen kan begynde at regulere sig selv. Derfor arbejder jeg både med det, du mærker her og nu, og med at forstå de mønstre og belastninger, som kan have sat sig i kroppen over tid."}</p>
+                  <p data-visual-field={visualPreview ? 'paragraph1' : undefined}>{intro.paragraph1}{visualPreview && <span className="lene-note-anchor" data-note-anchor="paragraph1" />}</p>
+                  <p data-visual-field={visualPreview ? 'paragraph2' : undefined}>{intro.paragraph2}{visualPreview && <span className="lene-note-anchor" data-note-anchor="paragraph2" />}</p>
+                  <p data-visual-field={visualPreview ? 'paragraph3' : undefined}>{intro.paragraph3}{visualPreview && <span className="lene-note-anchor" data-note-anchor="paragraph3" />}</p>
+                  <p data-visual-field={visualPreview ? 'paragraph4' : undefined}>{intro.paragraph4}{visualPreview && <span className="lene-note-anchor" data-note-anchor="paragraph4" />}</p>
                   {" "}
                 </div>
               </div>
@@ -78,30 +82,6 @@ export default function Homepage() {
                       </span>
                     </a>
                   </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className={"elementor-section elementor-top-section elementor-element elementor-element-b641d46 elementor-section-boxed elementor-section-height-default elementor-section-height-default"} data-id={"b641d46"} data-e-type={"section"}>
-        <div className={"elementor-container elementor-column-gap-default"}>
-          <div className={"elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-ce8d57e"} data-id={"ce8d57e"} data-e-type={"column"}>
-            <div className={"elementor-widget-wrap elementor-element-populated"}>
-              <div className={"elementor-element elementor-element-6e2f985 elementor-widget elementor-widget-image"} data-id={"6e2f985"} data-e-type={"widget"}>
-                <div className={"elementor-widget-container"}>
-                  <img loading={"lazy"} decoding={"async"} width={"146"} height={"146"} src={"/media/leneege.com/wp-content/uploads/2022/12/2-1-146x146.png"} className={"attachment-post-thumbnail size-post-thumbnail wp-image-1229"} alt={""} srcSet={"/media/leneege.com/wp-content/uploads/2022/12/2-1-146x146.png 146w, /media/leneege.com/wp-content/uploads/2022/12/2-1-150x150.png 150w, /media/leneege.com/wp-content/uploads/2022/12/2-1-50x50.png 50w, /media/leneege.com/wp-content/uploads/2022/12/2-1-75x75.png 75w, /media/leneege.com/wp-content/uploads/2022/12/2-1-85x85.png 85w, /media/leneege.com/wp-content/uploads/2022/12/2-1-80x80.png 80w, /media/leneege.com/wp-content/uploads/2022/12/2-1.png 241w"} sizes={"(max-width: 146px) 100vw, 146px"} />
-                  {" "}
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className={"elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-20ecc47"} data-id={"20ecc47"} data-e-type={"column"}>
-            <div className={"elementor-widget-wrap elementor-element-populated"}>
-              <div className={"elementor-element elementor-element-909ace7 elementor-widget elementor-widget-image"} data-id={"909ace7"} data-e-type={"widget"}>
-                <div className={"elementor-widget-container"}>
-                  <img loading={"lazy"} decoding={"async"} width={"219"} height={"146"} src={"/media/leneege.com/wp-content/uploads/2022/12/1-2-219x146.png"} className={"attachment-post-thumbnail size-post-thumbnail wp-image-1228"} alt={""} srcSet={"/media/leneege.com/wp-content/uploads/2022/12/1-2-219x146.png 219w, /media/leneege.com/wp-content/uploads/2022/12/1-2-300x200.png 300w, /media/leneege.com/wp-content/uploads/2022/12/1-2-50x33.png 50w, /media/leneege.com/wp-content/uploads/2022/12/1-2-113x75.png 113w, /media/leneege.com/wp-content/uploads/2022/12/1-2.png 320w"} sizes={"(max-width: 219px) 100vw, 219px"} />
-                  {" "}
                 </div>
               </div>
             </div>
@@ -208,7 +188,7 @@ export default function Homepage() {
             <div className={"elementor-widget-wrap elementor-element-populated"}>
               <div className={"elementor-element elementor-element-3b0ca50 elementor-widget elementor-widget-text-editor"} data-id={"3b0ca50"} data-e-type={"widget"}>
                 <div className={"elementor-widget-container"}>
-                  <h3 style={{"color": "#3f5d6e"}}>{"Min tilgang"}</h3>
+                  <h3>{"Min tilgang"}</h3>
                   {" "}
                 </div>
               </div>
@@ -235,6 +215,7 @@ export default function Homepage() {
             </div>
           </div>
         </div>
+        <CredentialMarquee />
       </section>
       <section className={"elementor-section elementor-top-section elementor-element elementor-element-d786789 elementor-section-stretched elementor-section-boxed elementor-section-height-default elementor-section-height-default"} data-id={"d786789"} data-e-type={"section"}>
         <div className={"elementor-container elementor-column-gap-wider"}>

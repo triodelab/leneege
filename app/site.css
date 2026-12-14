@@ -232,3 +232,159 @@ body.page-id-642 .section.the_content .the_content_wrapper { width: 100%; margin
 @media (min-width: 768px) and (max-width: 959px) { .elementor-642 .kropsterapi-intro-heading { font-size: 34px; line-height: 43px; } }
 @media (min-width: 480px) and (max-width: 767px) { .elementor-642 .kropsterapi-intro-heading { font-size: 30px; line-height: 38px; } }
 @media (max-width: 479px) { .elementor-642 .kropsterapi-intro-heading { font-size: 24px; line-height: 30px; } }
+
+/* Text remains visible until the observer is ready, and with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .elementor-71 .intro-reveal-ready {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 800ms ease-out, transform 800ms ease-out;
+  }
+  .elementor-71 .intro-reveal-ready.intro-reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* A familiar image and a calm, readable text area inspired by the reference. */
+.elementor-71 .elementor-element.elementor-element-c7feff8 {
+  background: linear-gradient(90deg, rgba(244, 234, 219, .99) 0%, rgba(244, 234, 219, .96) 40%, rgba(244, 234, 219, .72) 58%, rgba(244, 234, 219, .18) 100%), url('/media/leneege.com/wp-content/uploads/2022/10/behandling-1-1800x750.jpg') center / cover no-repeat;
+}
+.elementor-71 .elementor-element.elementor-element-c7feff8 > .elementor-container { max-width: 1280px; }
+.elementor-71 .elementor-element.elementor-element-f02825a > .elementor-widget-wrap {
+  max-width: 680px;
+  margin-right: auto;
+  padding: clamp(72px, 8vw, 120px) clamp(24px, 5vw, 64px);
+  text-align: left;
+}
+.elementor-71 .elementor-element.elementor-element-f02825a:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap { background: transparent; }
+.elementor-71 .elementor-element.elementor-element-c7feff8 .elementor-widget { text-align: left; }
+.elementor-71 .elementor-element.elementor-element-c7feff8 h3 { color: #205c53; }
+.elementor-71 .elementor-element.elementor-element-c7feff8 p { color: #3f5d6e; }
+.elementor-71 .elementor-element.elementor-element-c7feff8 .elementor-button-wrapper { text-align: left; }
+.credential-marquee { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 64px) 48px; }
+.credential-marquee-window { overflow: hidden; }
+.credential-marquee-track { display: flex; width: max-content; min-width: 200%; animation: credential-scroll 42s linear infinite; }
+.credential-marquee-group { display: flex; flex: 1 0 50%; align-items: center; justify-content: space-around; gap: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); }
+.credential-marquee-item { display: flex; flex: 0 0 160px; align-items: center; justify-content: center; height: 96px; padding: 12px 18px; background: #fff; border-radius: 6px; }
+.credential-marquee-item img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.credential-marquee[data-paused="true"] .credential-marquee-track { animation-play-state: paused; }
+.elementor-71 .credential-marquee-toggle { display: block; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: #205c53; font: 14px Roboto, sans-serif; text-decoration: underline; cursor: pointer; }
+.credential-marquee-toggle:focus-visible { outline: 2px solid #205c53; outline-offset: 3px; }
+@keyframes credential-scroll { to { transform: translateX(-50%); } }
+@media (hover: hover) { .credential-marquee:hover .credential-marquee-track { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) {
+  .credential-marquee-track { display: block; min-width: 0; width: 100%; animation: none; }
+  .credential-marquee-group { flex-wrap: wrap; justify-content: center; padding: 0; }
+  .credential-marquee-group[aria-hidden="true"], .elementor-71 .credential-marquee-toggle { display: none; }
+}
+@media (max-width: 767px) {
+  .elementor-71 .elementor-element.elementor-element-c7feff8 {
+    background-position: center, 65% center;
+    background-image: linear-gradient(rgba(244, 234, 219, .94), rgba(244, 234, 219, .94)), url('/media/leneege.com/wp-content/uploads/2022/10/behandling-1-1800x750.jpg');
+  }
+  .credential-marquee-item { flex-basis: 130px; height: 82px; }
+}
+.elementor-71 .elementor-element.elementor-element-5f517ab { background-color: #fff; }
+body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { background-color: #fff !important; }
+.elementor-71 .elementor-element.elementor-element-7951489:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap,
+.elementor-71 .elementor-element.elementor-element-92251d6:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap { background-color: transparent; }
+.elementor-71 .elementor-element.elementor-element-d4f7f4d { background-color: #f4eadb; }
+.elementor-71 .elementor-element.elementor-element-3c09853:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap { background-color: transparent; }
+
+@media (min-width: 900px) {
+  .elementor-71 .elementor-element.elementor-element-92251d6 > .elementor-widget-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 64px 24px;
+  }
+  .elementor-71 .elementor-element.elementor-element-bfe2b3f { grid-column: 1 / -1; }
+  .elementor-71 .elementor-element.elementor-element-92251d6 > .elementor-widget-wrap > .elementor-inner-section:not(.elementor-element-bfe2b3f),
+  .elementor-71 .elementor-element.elementor-element-92251d6 > .elementor-widget-wrap > .elementor-inner-section:not(.elementor-element-bfe2b3f) > .elementor-container { display: contents; }
+  .elementor-71 .elementor-element.elementor-element-92251d6 .elementor-inner-column.elementor-col-50 { width: 100%; }
+  .elementor-71 .elementor-element.elementor-element-92251d6 .elementor-inner-column .elementor-widget-text-editor > .elementor-widget-container { padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 767px) {
+  .elementor-71 .elementor-element.elementor-element-56432a5 > .elementor-background-overlay { opacity: .48; }
+}
+@media (max-aspect-ratio: 6 / 5) {
+  .elementor-71 .elementor-element.elementor-element-56432a5:not(.elementor-motion-effects-element-type-background) { background-position: 25% center; }
+}
+
+/* Match the calmer three-column treatment and contact layout. */
+.elementor-71 .elementor-element.elementor-element-5f517ab { padding: clamp(48px, 7vw, 96px) 0; }
+.elementor-71 .elementor-element.elementor-element-5bfeaef > .elementor-container { align-items: center; }
+.elementor-71 .elementor-element.elementor-element-f596e22:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap,
+.elementor-71 .elementor-element.elementor-element-78f2b16:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap { background: transparent; }
+.elementor-71 .elementor-element.elementor-element-f596e22 > .elementor-element-populated,
+.elementor-71 .elementor-element.elementor-element-78f2b16 > .elementor-element-populated { margin: 0; padding: 24px 30px; align-content: center; }
+.elementor-71 .elementor-element.elementor-element-f596e22 .elementor-widget,
+.elementor-71 .elementor-element.elementor-element-f596e22 .elementor-button-wrapper { text-align: left; }
+.elementor-71 .elementor-element.elementor-element-febe8c7 .elementor-heading-title { color: #205c53; font-size: 28px; line-height: 1.2; text-transform: none; }
+.elementor-71 .elementor-element.elementor-element-1e268b4 { font-size: 17px; }
+.elementor-71 .elementor-element.elementor-element-4040335,
+.elementor-71 .elementor-element.elementor-element-ad31b7d { font-family: Roboto, sans-serif; font-size: 16px; line-height: 1.55; }
+.elementor-71 .elementor-element.elementor-element-77c4658 .elementor-button { background: transparent; color: #205c53; padding: 0; border-radius: 0; font: 600 16px Roboto, sans-serif; text-transform: none; text-decoration: underline; }
+.elementor-71 .elementor-element.elementor-element-77c4658 .elementor-button:hover,
+.elementor-71 .elementor-element.elementor-element-77c4658 .elementor-button:focus { background: transparent; color: #66515b; }
+.elementor-71 .elementor-element.elementor-element-91d9476 img { border-radius: 16px; }
+@media (max-width: 767px) {
+  .elementor-71 .elementor-element.elementor-element-5bfeaef > .elementor-container { flex-direction: column; }
+  .elementor-71 .elementor-element.elementor-element-f596e22 > .elementor-element-populated,
+  .elementor-71 .elementor-element.elementor-element-78f2b16 > .elementor-element-populated { padding: 20px 0; }
+}
+
+/* Alternating image and copy on the body-therapy page. */
+.therapy-content { background: #f1eadf; padding: clamp(48px, 7vw, 96px) 24px; }
+.therapy-content-inner { max-width: 1100px; margin-inline: auto; display: grid; gap: clamp(48px, 6vw, 80px); }
+.therapy-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.therapy-row:nth-child(even) .therapy-row-image { order: 2; }
+.therapy-row-image img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.therapy-row-copy { min-width: 0; text-align: left; }
+.therapy-row-copy :is(h2, h3) { color: #3f5d6e; font-size: clamp(25px, 2.4vw, 34px); line-height: 1.2; margin: 0 0 18px; }
+.therapy-row-copy h3 span { color: inherit !important; font-size: inherit !important; }
+.therapy-row-copy p { font-family: Roboto, sans-serif; font-size: 17px; line-height: 1.6; margin: 0 0 18px; }
+.therapy-row-copy p:last-child { margin-bottom: 0; }
+@media (max-width: 767px) {
+  .therapy-content { padding: 48px 20px; }
+  .therapy-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .therapy-row:nth-child(even) .therapy-row-image { order: 0; }
+}
+.therapy-content + .elementor-top-section { margin-top: 0 !important; }
+.therapy-row-copy :is(h2, h3) span { color: inherit !important; font-size: inherit !important; }
+.therapy-row-copy :is(h2, h3)[style] { margin: 0 0 18px !important; }
+.therapy-row-copy ul { margin: 0 0 18px 1.25em; text-align: left; }
+
+/* Use KP's combined Danish logo with enough space to stay legible. */
+.home-kp-logo { flex: 0 1 190px; min-width: 0; }
+.home-kp-logo img { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .elementor-71 .elementor-element.elementor-element-b641d46 > .elementor-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; align-items: center; justify-items: center; }
+  .elementor-71 .elementor-element.elementor-element-b641d46 > .elementor-container > .elementor-column,
+  .home-certification-logo, .home-kp-logo { width: 100%; }
+  .home-kp-logo img { max-width: 180px; }
+}
+
+/* Keep the booking action visible and consistent across treatment pages. */
+.elementor .therapy-booking-button, .therapy-booking-cta .therapy-booking-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; margin-top: 22px; padding: 12px 24px;
+  border-radius: 999px; background: #66515b; color: #fff; text-decoration: none;
+}
+.elementor .therapy-booking-button:hover, .therapy-booking-cta .therapy-booking-button:hover { background: #3c5c55; color: #fff; }
+.therapy-content + .elementor-top-section > .elementor-container > .elementor-column > .elementor-widget-wrap { margin-top: 0 !important; }
+.therapy-booking-cta {
+  max-width: 1130px; margin: 40px auto 80px; padding: 80px 40px;
+  border-radius: 12px; text-align: center; color: #fff;
+  background: linear-gradient(rgb(102 81 91 / 75%), rgb(102 81 91 / 75%)), url('/media/leneege.com/wp-content/uploads/2022/10/traume-optimized.webp') center / cover;
+  box-shadow: 0 10px 40px -20px #54595f;
+}
+.therapy-booking-cta h2 { color: #fff; font-size: 22px; line-height: 1.3; }
+@media (max-width: 767px) { .therapy-booking-cta { margin: 24px 20px 48px; padding: 48px 20px; } }
+
+/* Keep the treatment image's subject visible in the wide crop. */
+.therapy-row-image img[src*="kropsterapi-2-e1666707186181"] { object-position: center 20%; }
+@media (max-width: 767px) {
+  .section_wrapper:has(> .the_content_wrapper > .therapy-content) { padding-left: 0 !important; padding-right: 0 !important; }
+  .the_content_wrapper:has(> .therapy-content) { margin-left: 0 !important; margin-right: 0 !important; }
+}

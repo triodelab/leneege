@@ -1,4 +1,6 @@
-export default {
+import { withPayload } from '@payloadcms/next/withPayload';
+
+const nextConfig = {
   devIndicators: false,
   trailingSlash: true,
   poweredByHeader: false,
@@ -50,6 +52,10 @@ export default {
   },
   async redirects() {
     return [
+      ...(process.env.NODE_ENV === 'production' ? [
+        { source: '/admin/:path*', destination: '/', permanent: false },
+        { source: '/editor-preview/:path*', destination: '/', permanent: false },
+      ] : []),
       ...["leneege.dk", "www.leneege.dk"].map((host) => ({
         source: "/:path*",
         has: [{ type: "host", value: host.replaceAll(".", "\\.") }],
@@ -89,3 +95,5 @@ export default {
     ];
   },
 };
+
+export default withPayload(nextConfig);
