@@ -463,35 +463,32 @@ export default function Homepage({ intro, visualPreview = false }) {
           </div>
         </div>
       </section>
-      <section className={"elementor-section elementor-top-section elementor-element elementor-element-d4f7f4d elementor-section-boxed elementor-section-height-default elementor-section-height-default"} data-id={"d4f7f4d"} data-e-type={"section"}>
-        <div className={"elementor-container elementor-column-gap-default"}>
-          <div className={"elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-3c09853"} data-id={"3c09853"} data-e-type={"column"}>
-            <div className={"elementor-widget-wrap elementor-element-populated"}>
-              <div className={"elementor-element elementor-element-31c07fb elementor-widget elementor-widget-text-editor"} data-id={"31c07fb"} data-e-type={"widget"}>
-                <div className={"elementor-widget-container"}>
-                  <h2>{"Når du står tæt på et menneske, der er ramt"}</h2>
-                  {" "}
-                </div>
+      <section className="elementor-section elementor-top-section elementor-element elementor-element-d4f7f4d home-faq" aria-labelledby="home-faq-title">
+        <div className="home-faq-inner">
+          <h2 id="home-faq-title">Ofte stillede spørgsmål</h2>
+          <div className="home-faq-list">
+            <details open>
+              <summary>Kan jeg få hjælp som pårørende?<span aria-hidden="true" /></summary>
+              <div className="home-faq-answer">
+                <p>At være pårørende kan være en langvarig belastning. Man kan komme til at bruge meget af sin energi på den anden og samtidig tilsidesætte egne behov, søvn, grænser og kropslige signaler. Over tid kan det sætte sig som uro, spændinger, smerter, søvnproblemer eller udmattelse.</p>
+                <p>Jeg arbejder også med pårørende, som har brug for et sted, hvor der er plads til deres egen krop og reaktioner – uden at de behøver at være den, der skal holde sammen på det hele.</p>
               </div>
-              <div className={"elementor-element elementor-element-2282545 elementor-widget elementor-widget-text-editor"} data-id={"2282545"} data-e-type={"widget"}>
-                <div className={"elementor-widget-container"}>
-                  <p>{"At være pårørende kan være en langvarig belastning. Man kan komme til at bruge meget af sin energi på den anden og samtidig tilsidesætte egne behov, søvn, grænser og kropslige signaler. Over tid kan det sætte sig som uro, spændinger, smerter, søvnproblemer eller udmattelse."}</p>
-                  <p>{"Jeg arbejder også med pårørende, som har brug for et sted, hvor der er plads til deres egen krop og reaktioner – uden at de behøver at være den, der skal holde sammen på det hele."}</p>
-                  {" "}
-                </div>
-              </div>
-              <div className={"elementor-element elementor-element-d051eb8 elementor-align-center elementor-widget elementor-widget-button"} data-id={"d051eb8"} data-e-type={"widget"}>
-                <div className={"elementor-widget-container"}>
-                  <div className={"elementor-button-wrapper"}>
-                    <a className={"elementor-button elementor-button-link elementor-size-sm"} href={"/kontakt/"}>
-                      <span className={"elementor-button-content-wrapper"}>
-                        <span className={"elementor-button-text"}>{"Kontakt mig i dag"}</span>
-                      </span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </details>
+            <details>
+              <summary>Hvad er kropsterapi?<span aria-hidden="true" /></summary>
+              <div className="home-faq-answer"><p>Kropsterapi er en behandlingsmetode med fokus på, hvordan krop og psyke påvirker hinanden. <a href="/ydelser/kropsterapi/">Læs mere om kropsterapi</a>.</p></div>
+            </details>
+            <details>
+              <summary>Hvordan foregår den første konsultation?<span aria-hidden="true" /></summary>
+              <div className="home-faq-answer"><p>Vi begynder med en samtale om det, du kommer med, og hvad du oplever i din krop og hverdag. Herefter får du en kropsterapeutisk behandling, hvor vi tager udgangspunkt i det, der er relevant for dig. <a href="/priser/">Se priser og varighed</a>.</p></div>
+            </details>
+            <details>
+              <summary>Hvordan booker jeg en tid?<span aria-hidden="true" /></summary>
+              <div className="home-faq-answer"><p>Du kan <a href="https://vanloese-kropsterapi.planway.com/">booke en tid online</a> eller kontakte mig, hvis du har spørgsmål.</p></div>
+            </details>
+          </div>
+          <div className="elementor-button-wrapper">
+            <a className="elementor-button elementor-button-link elementor-size-sm" href="/kontakt/">Kontakt mig i dag</a>
           </div>
         </div>
       </section>

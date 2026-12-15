@@ -329,8 +329,42 @@ body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { bac
 }
 .elementor-71 .elementor-element.elementor-element-7951489:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap,
 .elementor-71 .elementor-element.elementor-element-92251d6:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap { background-color: transparent; }
-.elementor-71 .elementor-element.elementor-element-d4f7f4d { background-color: #f4eadb; }
+.elementor-71 .elementor-element.elementor-element-d4f7f4d { background-color: #f4eadb; margin-bottom: 0; }
 .elementor-71 .elementor-element.elementor-element-3c09853:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap { background-color: transparent; }
+
+/* The FAQ keeps the original section's calm palette and runs to the footer. */
+.elementor-71 .elementor-element.elementor-element-d4f7f4d { padding: clamp(60px, 7vw, 105px) 24px; }
+.home-faq-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.home-faq-inner h2 { color: #1c5d58; margin: 0 0 36px; }
+.home-faq-list { margin-bottom: 36px; text-align: left; }
+.home-faq-list details { border-bottom: 1px solid rgba(55, 88, 87, .25); }
+.home-faq-list details:first-child { border-top: 1px solid rgba(55, 88, 87, .25); }
+.home-faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; color: #205e59; cursor: pointer; font-weight: 600; list-style: none; }
+.home-faq-list summary::-webkit-details-marker { display: none; }
+.home-faq-list summary span { flex: 0 0 24px; font-size: 25px; line-height: 1; text-align: center; }
+.home-faq-list summary span::before { content: '+'; }
+.home-faq-list details[open] summary span::before { content: '−'; }
+.home-faq-list summary:focus-visible { outline: 2px solid #205e59; outline-offset: 4px; }
+.home-faq-answer { padding: 0 44px 20px 0; color: #3d6278; line-height: 1.8; }
+.home-faq-answer p { margin: 0 0 14px; }
+.home-faq-answer p:last-child { margin-bottom: 0; }
+.home-faq-answer a { color: #205e59; text-decoration: underline; }
+.elementor-71 .home-faq .elementor-button {
+  padding: 18px 34px;
+  border-radius: 25px;
+  background-color: #66515b;
+  color: #fff;
+  font-family: 'Krona One', sans-serif;
+  font-size: 13px;
+  line-height: 1;
+}
+.elementor-71 .home-faq .elementor-button:hover,
+.elementor-71 .home-faq .elementor-button:focus-visible { background-color: #3c5c55; color: #fff; }
+@media (max-width: 767px) {
+  .elementor-71 .elementor-element.elementor-element-d4f7f4d { padding: 56px 24px; }
+  .home-faq-inner h2 { margin-bottom: 28px; }
+  .home-faq-answer { padding-right: 0; }
+}
 
 @media (min-width: 900px) {
   .elementor-71 .elementor-element.elementor-element-92251d6 > .elementor-widget-wrap {
