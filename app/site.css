@@ -268,15 +268,14 @@ body.page-id-642 .section.the_content .the_content_wrapper { width: 100%; margin
 .credential-marquee-group { display: flex; flex: 1 0 50%; align-items: center; justify-content: space-around; gap: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); }
 .credential-marquee-item { display: flex; flex: 0 0 160px; align-items: center; justify-content: center; height: 96px; padding: 12px 18px; background: #fff; border-radius: 6px; }
 .credential-marquee-item img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.credential-marquee[data-paused="true"] .credential-marquee-track { animation-play-state: paused; }
-.elementor-71 .credential-marquee-toggle { display: block; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: #205c53; font: 14px Roboto, sans-serif; text-decoration: underline; cursor: pointer; }
-.credential-marquee-toggle:focus-visible { outline: 2px solid #205c53; outline-offset: 3px; }
+.credential-marquee:focus-within .credential-marquee-track { animation-play-state: paused; }
+.credential-marquee:focus-visible { outline: 2px solid #205c53; outline-offset: 3px; }
 @keyframes credential-scroll { to { transform: translateX(-50%); } }
 @media (hover: hover) { .credential-marquee:hover .credential-marquee-track { animation-play-state: paused; } }
 @media (prefers-reduced-motion: reduce) {
   .credential-marquee-track { display: block; min-width: 0; width: 100%; animation: none; }
   .credential-marquee-group { flex-wrap: wrap; justify-content: center; padding: 0; }
-  .credential-marquee-group[aria-hidden="true"], .elementor-71 .credential-marquee-toggle { display: none; }
+  .credential-marquee-group[aria-hidden="true"] { display: none; }
 }
 @media (max-width: 767px) {
   .elementor-71 .elementor-element.elementor-element-c7feff8 {
@@ -285,8 +284,49 @@ body.page-id-642 .section.the_content .the_content_wrapper { width: 100%; margin
   }
   .credential-marquee-item { flex-basis: 130px; height: 82px; }
 }
+/* Let the introduction background span the screen while keeping its text readable. */
+.elementor-71 .elementor-element.elementor-element-b230428 {
+  background-color: var(--e-global-color-8ef56a6);
+  margin: 0;
+}
+.elementor-71 .elementor-element.elementor-element-48b5fe0:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap {
+  background-color: transparent;
+}
+
 .elementor-71 .elementor-element.elementor-element-5f517ab { background-color: #fff; }
 body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { background-color: #fff !important; }
+.elementor-71 .elementor-element.elementor-element-d786789 > .elementor-container {
+  width: calc(100% - 48px);
+  max-width: 1400px;
+}
+.elementor-71 .elementor-element.elementor-element-92251d6 .elementor-inner-column.elementor-col-50 > .elementor-widget-wrap {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-content: stretch;
+  height: 100%;
+}
+.elementor-71 .elementor-element.elementor-element-92251d6 .elementor-inner-column.elementor-col-50 .elementor-widget-text-editor {
+  font-size: 12.5px;
+  line-height: 1.85;
+  margin-bottom: 24px;
+}
+.elementor-71 .elementor-element.elementor-element-92251d6 .elementor-inner-column.elementor-col-50 .elementor-widget-button {
+  margin-top: auto;
+}
+.elementor-71 .elementor-element.elementor-element-92251d6 .trailer_box .desc {
+  padding-bottom: 48px;
+  background: linear-gradient(to top, rgba(26, 34, 32, .55), transparent);
+}
+.elementor-71 .elementor-element.elementor-element-92251d6 .trailer_box .desc h2 {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+}
+@media (max-width: 767px) {
+  .elementor-71 .elementor-element.elementor-element-92251d6 .elementor-inner-column.elementor-col-50 .elementor-widget-text-editor {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+}
 .elementor-71 .elementor-element.elementor-element-7951489:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap,
 .elementor-71 .elementor-element.elementor-element-92251d6:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap { background-color: transparent; }
 .elementor-71 .elementor-element.elementor-element-d4f7f4d { background-color: #f4eadb; }

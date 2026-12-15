@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-
 const logos = [
   { src: "/media/manuvision-certificeret-kropsterapeut.png", alt: "Certificeret Manuvision kropsterapeut", width: 500, height: 500 },
   { src: "/media/kp-logo-dk-sort.png", alt: "Københavns Professionshøjskole", width: 1412, height: 290 },
@@ -10,9 +6,8 @@ const logos = [
 ];
 
 export default function CredentialMarquee() {
-  const [paused, setPaused] = useState(false);
   return (
-    <div className="credential-marquee" data-paused={paused} aria-label="Uddannelse og faglige tilknytninger">
+    <div className="credential-marquee" role="region" tabIndex={0} aria-label="Uddannelse og faglige tilknytninger. Fokusér på logorækken for at sætte den på pause.">
       <div className="credential-marquee-window">
         <div className="credential-marquee-track">
           {[0, 1].map((copy) => (
@@ -26,9 +21,6 @@ export default function CredentialMarquee() {
           ))}
         </div>
       </div>
-      <button className="credential-marquee-toggle" type="button" onClick={() => setPaused(!paused)}>
-        {paused ? "Afspil logoer" : "Sæt logoer på pause"}
-      </button>
     </div>
   );
 }
