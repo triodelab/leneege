@@ -16,11 +16,11 @@ export const homepageSections = [
 ];
 
 export const defaultLogos = [
-  { legacySrc: '/media/manuvision-certificeret-kropsterapeut.png', alt: 'Certificeret Manuvision kropsterapeut' },
-  { legacySrc: '/media/kp-logo-dk-sort.png', alt: 'Københavns Professionshøjskole' },
-  { legacySrc: '/media/leneege.com/wp-content/uploads/2022/12/2-1.png', alt: 'Vanløse Kropsterapi' },
-  { legacySrc: '/media/leneege.com/wp-content/uploads/2022/12/1-2.png', alt: 'DAKOBE Registreret Alternativ Behandler' },
   { legacySrc: '/media/manuvision-certificeret-chok-traumeterapeut.png', alt: 'Certificeret Manuvision chok- og traumeterapeut' },
+  { legacySrc: '/media/kp-logo-dk-sort.png', alt: 'Københavns Professionshøjskole' },
+  { legacySrc: '/media/manuvision-certificeret-kropsterapeut.png', alt: 'Certificeret Manuvision kropsterapeut' },
+  { legacySrc: '/media/leneege.com/wp-content/uploads/2022/12/1-2.png', alt: 'DAKOBE Registreret Alternativ Behandler' },
+  { legacySrc: '/media/leneege.com/wp-content/uploads/2022/12/2-1.png', alt: 'Vanløse Kropsterapi' },
 ];
 
 const faqLinks = {

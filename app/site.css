@@ -413,10 +413,10 @@ body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { bac
 
 /* Alternating image and copy on the body-therapy page. */
 .therapy-content { background: #f1eadf; padding: clamp(48px, 7vw, 96px) 24px; }
-.therapy-content-inner { max-width: 1100px; margin-inline: auto; display: grid; gap: clamp(48px, 6vw, 80px); }
+.therapy-content-inner { max-width: 1250px; margin-inline: auto; display: grid; gap: clamp(48px, 6vw, 80px); }
 .therapy-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
 .therapy-row:nth-child(even) .therapy-row-image { order: 2; }
-.therapy-row-image img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.therapy-row-image img { display: block; width: 100%; height: auto; }
 .therapy-row-copy { min-width: 0; text-align: left; }
 .therapy-row-copy :is(h2, h3) { color: #3f5d6e; font-size: clamp(25px, 2.4vw, 34px); line-height: 1.2; margin: 0 0 18px; }
 .therapy-row-copy h3 span { color: inherit !important; font-size: inherit !important; }
@@ -527,7 +527,6 @@ body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { bac
 .credential-grid-item img { max-width: 105%; max-height: 110px; }
 @media (max-width: 767px) { .elementor-1298 .posts_group.grid { grid-template-columns: 1fr; } }
 /* Match the treatment page content to the homepage palette. */
-.therapy-content { background: #fff; }
 .therapy-row-copy :is(h2, h3) { color: #205c53; }
 .therapy-row-image img { border-radius: 16px; }
 .pricing-editable[data-layout="stacked"] .elementor-element-789dcf1 > .elementor-container { flex-direction: column; }
