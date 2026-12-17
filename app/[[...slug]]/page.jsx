@@ -1,3 +1,4 @@
+import BookingPage from "../BookingPage";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { notFound } from "next/navigation";
@@ -64,6 +65,7 @@ export async function generateMetadata({ params }) {
     if (!post) return {};
     return { title: post.title, description: post.excerpt, alternates: { canonical: canonicalUrl(path) } };
   }
+  if (path === "book") return { title: "Book en tid | Lene Ege", alternates: { canonical: canonicalUrl(path) } };
   if (path && !page) return {};
 
   const title = page?.title ?? "Kropsterapi i Vanløse | Lene Ege";
@@ -97,7 +99,7 @@ export default async function Page({ params }) {
   const path = slug.join("/");
   const page = routes[path];
   const newPost = slug[0] === 'blog' && slug.length === 2 ? await getPublishedPost(slug[1]) : null;
-  if (path && !page && !newPost) notFound();
+  if (path && !page && !newPost && path !== "book") notFound();
 
   let payload;
   let navigation;
@@ -110,6 +112,7 @@ export default async function Page({ params }) {
       console.error('Payload navigation unavailable:', error.message);
     }
   }
+  if (path === 'book') return <><a className="skip-link" href="#main">Spring til indhold</a><SiteHeader path="/book/" navigation={navigation} /><CookieConsent /><BookingPage /><SiteFooter /></>;
   if (newPost) return <><a className="skip-link" href="#main">Spring til indhold</a><SiteHeader path="/blog/" navigation={navigation} /><CookieConsent /><NewBlogPost post={newPost} /><SiteFooter /></>;
 
   // Hero image of each page that has one; each name has an -optimized.webp next to the JPEG (see README).

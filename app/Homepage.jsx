@@ -1,3 +1,5 @@
+import Testimonials from "./Testimonials";
+import { bookingHref, buttonLabel } from "./booking";
 import CredentialMarquee from "./CredentialMarquee";
 import IntroScrollAnimation from "./IntroScrollAnimation";
 import EditableRichText, { hasRichText } from './EditableRichText';
@@ -26,9 +28,9 @@ export default function Homepage({ intro, visualPreview = false }) {
                       <div className={"elementor-element elementor-element-de1add8 elementor-align-right elementor-mobile-align-center elementor-widget elementor-widget-button"} data-id={"de1add8"} data-e-type={"widget"}>
                         <div className={"elementor-widget-container"}>
                           <div className={"elementor-button-wrapper"}>
-                            <a className={"elementor-button elementor-button-link elementor-size-sm"} href={homeText(intro.heroBookUrl, "https://vanloese-kropsterapi.planway.com/")} target={"_blank"} rel="noopener noreferrer">
+                            <a className={"elementor-button elementor-button-link elementor-size-sm"} href={bookingHref(homeText(intro.heroBookUrl, "https://vanloese-kropsterapi.planway.com/"))}>
                               <span className={"elementor-button-content-wrapper"}>
-                                <span className={"elementor-button-text"} data-visual-field={visualPreview ? "heroBookLabel" : undefined}>{homeText(intro.heroBookLabel, "Book en tid")}</span>
+                                <span className={"elementor-button-text"} data-visual-field={visualPreview ? "heroBookLabel" : undefined}>{buttonLabel(homeText(intro.heroBookLabel, "Book en tid"))}</span>
                               </span>
                             </a>
                           </div>
@@ -99,7 +101,7 @@ export default function Homepage({ intro, visualPreview = false }) {
                         <HomeBody field="manuvisionBody" value={intro.manuvisionBody} visualPreview={visualPreview}><p>Jeg er uddannet Manuvision kropsterapeut med efteruddannelse i chok og traumer, og i dag underviser jeg på Manuvision-uddannelsen. Manuvision er en kropsterapeutisk metode med fokus på sammenhængen mellem krop og psyke, blandt andet gennem dybe tryk, massage og mobilisering af leddene. Metoden er blevet undersøgt i et dansk forskningsprojekt med krigsveteraner med PTSD i samarbejde med Statens Institut for Folkesundhed.</p></HomeBody>
                       </div></div>
                       <div className={"elementor-element elementor-element-77c4658 elementor-widget elementor-widget-button"}><div className={"elementor-widget-container"}><div className={"elementor-button-wrapper"}>
-                        <a className={"elementor-button elementor-button-link elementor-size-sm"} href={homeText(intro.manuvisionLinkUrl, "/ydelser/ptsd-behandling/")}><span className={"elementor-button-text"} data-visual-field={visualPreview ? "manuvisionLinkLabel" : undefined}>{homeText(intro.manuvisionLinkLabel, "Læs mere om forskningen →")}</span></a>
+                        <a className={"elementor-button elementor-button-link elementor-size-sm"} href={homeText(intro.manuvisionLinkUrl, "/ydelser/ptsd-behandling/")}><span className={"elementor-button-text"} data-visual-field={visualPreview ? "manuvisionLinkLabel" : undefined}>{buttonLabel(homeText(intro.manuvisionLinkLabel, "Læs mere om forskningen"))}</span></a>
                       </div></div></div>
                     </div>
                   </div>
@@ -398,6 +400,7 @@ export default function Homepage({ intro, visualPreview = false }) {
         </div>
       </section>
       <EditableImages blocks={intro.servicesImageBlocks} field="servicesImageBlocks" visualPreview={visualPreview} />
+      <Testimonials />
       <section className="elementor-section elementor-top-section elementor-element elementor-element-d4f7f4d home-faq" aria-labelledby="home-faq-title">
         <div className="home-faq-inner">
           <HomeHeading field="faqTitle" value={intro.faqTitle} visualPreview={visualPreview} id="home-faq-title">Ofte stillede spørgsmål</HomeHeading>
@@ -419,11 +422,11 @@ export default function Homepage({ intro, visualPreview = false }) {
             </details>
             <details>
               <summary><HomeHeading as="span" field="faq4Question" value={intro.faq4Question} visualPreview={visualPreview}>Hvordan booker jeg en tid?</HomeHeading><span aria-hidden="true" /></summary>
-              <div className="home-faq-answer"><HomeBody field="faq4Answer" value={intro.faq4Answer} visualPreview={visualPreview}><p>Du kan <a href="https://vanloese-kropsterapi.planway.com/">booke en tid online</a> eller kontakte mig, hvis du har spørgsmål.</p></HomeBody></div>
+              <div className="home-faq-answer"><HomeBody field="faq4Answer" value={intro.faq4Answer} visualPreview={visualPreview}><p>Du kan <a href="/book/">booke en tid online</a> eller kontakte mig, hvis du har spørgsmål.</p></HomeBody></div>
             </details>
           </div>
           <div className="elementor-button-wrapper">
-            <a className="elementor-button elementor-button-link elementor-size-sm" href={homeText(intro.faqContactUrl === "/kontakt/" ? null : intro.faqContactUrl, "https://vanloese-kropsterapi.planway.com/")} data-visual-field={visualPreview ? "faqContactLabel" : undefined}>{homeText(intro.faqContactLabel === "Kontakt mig i dag" ? null : intro.faqContactLabel, "Book en tid")}</a>
+            <a className="elementor-button elementor-button-link elementor-size-sm" href={bookingHref(homeText(intro.faqContactUrl === "/kontakt/" ? null : intro.faqContactUrl, "https://vanloese-kropsterapi.planway.com/"))} data-visual-field={visualPreview ? "faqContactLabel" : undefined}>{buttonLabel(homeText(intro.faqContactLabel === "Kontakt mig i dag" ? null : intro.faqContactLabel, "Book en tid"))}</a>
           </div>
         </div>
       </section>

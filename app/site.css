@@ -559,3 +559,78 @@ body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { bac
   .contact-details-inner .payload-richtext > p:first-child { grid-column: auto; }
   .contact-details-inner .payload-richtext > p:nth-child(5) { margin-top: 30px; }
 }
+
+/* A quieter rhythm on the about page. */
+.elementor-73 #min-tilgang { background: #f5ecdf; }
+.elementor-73 .elementor-element-7d5c495 > .elementor-container { align-items: center; gap: clamp(24px, 4vw, 60px); }
+.elementor-73 .elementor-element-7f0c316 img { max-width: 390px; height: auto; min-height: 0; object-fit: contain; margin-inline: auto; }
+.elementor-73 .elementor-element-44cac20 > .elementor-widget-wrap,
+.elementor-73 .elementor-element-7f0c316,
+.elementor-73 .elementor-element-7f0c316 > .elementor-widget-container,
+.elementor-73 .elementor-element-7f0c316 > .elementor-widget-container > span { height: auto; }
+.about-professional { background: #fff; }
+
+/* Keep the service buttons at the bottom of equally tall cards. */
+.elementor-78 .elementor-inner-section > .elementor-container { align-items: stretch; }
+.elementor-78 .elementor-inner-section .elementor-inner-column > .elementor-widget-wrap { height: 100%; display: flex; flex-direction: column; }
+.elementor-78 .elementor-inner-section .elementor-inner-column .elementor-widget-button { margin-top: auto; }
+
+.contact-details-inner a[href="/book/"] { display: inline-block; padding: 10px 25px; border-radius: 28px; color: #fff; background: #66515b; text-decoration: none; }
+
+.home-testimonials { background: #fff; padding: clamp(64px, 7vw, 110px) 24px; text-align: center; }
+.home-testimonials-inner { max-width: 1080px; margin: 0 auto; }
+.home-testimonials-eyebrow, .booking-eyebrow { color: #66515b; font-size: 12px; font-weight: 600; letter-spacing: .16em; }
+.home-testimonials h2, .booking-page h1 { color: #205c53; font-size: clamp(32px, 3.7vw, 48px); line-height: 1.2; margin: 14px 0 36px; }
+.home-testimonials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; text-align: left; }
+.home-testimonial { margin: 0; background: #f5ecdf; border-radius: 14px; padding: clamp(28px, 3vw, 40px); color: #365b60; }
+.home-testimonial-stars { color: #8d9e47; letter-spacing: .14em; }
+.home-testimonial blockquote { margin: 20px 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.55; }
+.home-testimonial figcaption { color: #205c53; font-weight: 600; }
+.home-testimonials-source { display: inline-block; margin-top: 30px; color: #205c53; text-decoration: underline; }
+.booking-page { background: #f5ecdf; padding: clamp(56px, 6vw, 90px) 24px; }
+.booking-page-inner { max-width: 1100px; margin: auto; text-align: center; color: #365b60; }
+.booking-page h1 { margin-bottom: 20px; }
+.booking-frame { display: block; width: 100%; height: 900px; margin: 36px auto 0; border: 0; border-radius: 14px; background: #fff; }
+.booking-fallback { margin: 18px auto 0; }
+.booking-fallback a { color: #205c53; text-decoration: underline; }
+@media (max-width: 767px) {
+  .home-testimonials-grid { grid-template-columns: 1fr; }
+  .booking-frame { height: 800px; }
+}
+.home-testimonial-source { color: #205c53; font-size: .85em; font-weight: 400; text-decoration: underline; }
+/* Scrollable review cards, with visible controls and a keyboard-accessible track. */
+.home-testimonials-inner { max-width: 1160px; }
+.home-testimonials-carousel { position: relative; }
+.home-testimonials-grid { display: flex; overflow-x: auto; gap: 20px; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #b8a8aa transparent; padding: 4px 2px 16px; }
+.home-testimonial { flex: 0 0 calc((100% - 40px) / 3); min-width: 0; box-sizing: border-box; scroll-snap-align: start; padding: 26px; }
+.home-testimonial-person { display: flex; gap: 13px; align-items: center; margin-bottom: 18px; text-align: left; }
+.home-testimonial-person > span:last-child { display: flex; flex-direction: column; line-height: 1.4; }
+.home-testimonial-avatar { flex: 0 0 44px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #d8cac4; color: #205c53; font-weight: 600; }
+.home-testimonial blockquote { margin: 14px 0 0; font-size: 16px; line-height: 1.65; }
+.home-testimonial blockquote p { margin: 0; }
+.home-testimonial blockquote details { margin-top: 12px; }
+.home-testimonial blockquote summary { cursor: pointer; color: #205c53; font-size: 14px; font-weight: 600; }
+.home-testimonial blockquote details p { margin-top: 12px; }
+.home-testimonials-control { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; color: #205c53; background: #fff; box-shadow: 0 3px 14px #24463d2b; font-size: 28px; line-height: 1; cursor: pointer; }
+.home-testimonials-prev { left: -20px; }
+.home-testimonials-next { right: -20px; }
+.home-testimonials-grid:focus-visible, .home-testimonials-control:focus-visible { outline: 2px solid #205c53; outline-offset: 3px; }
+@media (max-width: 900px) { .home-testimonial { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 600px) { .home-testimonial { flex-basis: 88%; } .home-testimonials-prev { left: -12px; } .home-testimonials-next { right: -12px; } }
+.home-testimonials .home-testimonials-control { width: 42px; min-width: 42px; height: 42px; padding: 0 !important; border: 0; border-radius: 50%; background: #fff; color: #205c53; }
+.home-testimonials .home-testimonials-control::after { display: none !important; }
+.home-testimonials .home-testimonials-control:hover { background: #f5ecdf; color: #205c53; }
+.home-testimonials .home-testimonials-control svg { display: block; width: 22px; height: 22px; flex: none; }
+/* Give the embedded booking calendar the full available width. */
+.booking-page { padding: 0 0 28px; }
+.booking-page-inner { max-width: none; width: 100%; }
+.booking-frame { width: 100%; margin: 0; border-radius: 0; }
+.booking-fallback { padding-inline: 24px; }
+.elementor-73 .about-introduction-heading { color: #205c53; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; margin: 0 0 24px; }
+.elementor-73 .about-professional h2 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.2; }
+
+.contact-icons { display: flex; justify-content: center; align-items: center; gap: 38px; margin: 0 0 32px; color: #586684; }
+.contact-icons svg { display: block; width: 28px; height: 28px; fill: currentColor; }
+/* The booking page has no hero, so leave room for the fixed navigation. */
+#Wrapper:has(> .booking-page) { padding-top: 95px; }
+@media (max-width: 780px) { #Wrapper:has(> .booking-page) { padding-top: 70px; } }

@@ -1,3 +1,4 @@
+import { bookingHref, buttonLabel } from './booking';
 import { htmlToDOM, domToReact, attributesToProps } from 'html-react-parser';
 import { getWidgets, hasClass, walk } from './widget-markup';
 import EditableRichText, { hasRichText } from './EditableRichText';
@@ -26,6 +27,10 @@ export default function WidgetPage({ html, page, content = {}, defaults = [], vi
       return <section {...props} style={content[heroImageField]?.url ? { ...props.style, backgroundImage: `url(${JSON.stringify(content[heroImageField].url)})` } : props.style} data-visual-field={visualPreview ? heroImageField : undefined}>{domToReact(node.children, options)}</section>;
     }
     if ((node === overlayTitle || node === subheaderTitle) && (content.heroTitle?.trim() || visualPreview) && page.path !== 'privatlivspolitik') { const Tag = node.name; return <Tag {...attributesToProps(node.attribs)} data-visual-field={visualPreview ? 'heroTitle' : undefined}>{content.heroTitle?.trim() || domToReact(node.children)}</Tag>; }
+    if (node.name === 'a' && bookingHref(node.attribs?.href) === '/book/' && !replacements.has(node)) {
+      const props = attributesToProps(node.attribs);
+      return <a {...props} href="/book/" target={undefined} rel={undefined}>{domToReact(node.children, options)}</a>;
+    }
     const item = replacements.get(node);
     if (!item) return;
     const value = content[item.field];
@@ -36,10 +41,10 @@ export default function WidgetPage({ html, page, content = {}, defaults = [], vi
       return <div {...props} data-visual-field={visualPreview ? item.field : undefined}>{changed ? <EditableRichText data={value} /> : domToReact(node.children)}</div>;
     }
     if (item.kind === 'image' && (value?.url || visualPreview)) return <img {...props} src={value?.url || node.attribs.src} srcSet={value?.url ? undefined : node.attribs.srcset} alt={value?.alt || node.attribs.alt || ''} width={value?.width || node.attribs.width} height={value?.height || node.attribs.height} data-visual-field={visualPreview ? item.field : undefined} />;
-    if (item.kind === 'title' && (value?.trim() || visualPreview)) { const Tag = node.name; return <Tag {...props} data-visual-field={visualPreview ? item.field : undefined}>{value?.trim() || domToReact(node.children)}</Tag>; }
+    if (item.kind === 'title' && (value?.trim() || visualPreview)) { const Tag = node.name; return <Tag {...props} data-visual-field={visualPreview ? item.field : undefined}>{hasClass(node, 'elementor-button-text') ? buttonLabel(value?.trim()) || domToReact(node.children) : value?.trim() || domToReact(node.children)}</Tag>; }
     if (item.kind === 'link' && (value?.trim() || visualPreview || (item.label && content[item.label]?.trim()))) {
-      const href = /^(https:\/\/|\/(?!\/))/i.test(value || '') ? value : node.attribs.href;
-      return <a {...props} href={href} data-visual-field={visualPreview ? item.field : undefined}>{domToReact(node.children, options)}</a>;
+      const href = /^(https:\/\/|\/(?!\/))/i.test(value || '') ? bookingHref(value) : bookingHref(node.attribs.href);
+      return <a {...props} href={href} target={href === "/book/" ? undefined : props.target} data-visual-field={visualPreview ? item.field : undefined}>{domToReact(node.children, options)}</a>;
     }
   } };
   return fragment ? <>{domToReact(nodes, options)}</> : <div id="Wrapper" tabIndex={-1}>{domToReact(nodes, options)}</div>;

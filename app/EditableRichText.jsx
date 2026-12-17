@@ -1,3 +1,4 @@
+import { normalizeBookingContent } from './booking';
 import { RichText } from '@payloadcms/richtext-lexical/react';
 import { textStyles } from '../cms/text-styles.js';
 
@@ -15,7 +16,7 @@ const converters = ({ defaultConverters }) => ({
 
 export default function EditableRichText({ data, className }) {
   if (!data?.root?.children?.length) return null;
-  return <RichText data={data} converters={converters} className={className} />;
+  return <RichText data={normalizeBookingContent(data)} converters={converters} className={className} />;
 }
 
 export function hasRichText(data) {

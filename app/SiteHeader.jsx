@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { bookingHref } from "./booking";
 import { defaultNavigation } from "../cms/navigation.js";
 
 export default function SiteHeader({ path = "/", navigation }) {
@@ -51,7 +52,7 @@ export default function SiteHeader({ path = "/", navigation }) {
       const current = item.href === path;
       const children = item.children || [];
       const classes = [current && "current-menu-item", children.length > 0 && "menu-item-has-children"].filter(Boolean).join(" ") || undefined;
-      const link = (entry) => <a href={entry.href} aria-current={entry.href === path ? "page" : undefined} target={entry.newWindow ? "_blank" : undefined} rel={entry.newWindow ? "noopener noreferrer" : undefined}>{entry.label}</a>;
+      const link = (entry) => <a href={bookingHref(entry.href)} aria-current={bookingHref(entry.href) === path ? "page" : undefined} target={entry.newWindow && bookingHref(entry.href) === entry.href ? "_blank" : undefined} rel={entry.newWindow && bookingHref(entry.href) === entry.href ? "noopener noreferrer" : undefined}>{entry.label}</a>;
       return <li key={item.id || `${item.href}-${index}`} className={classes}>
         {link(item)}
         {children.length > 0 && <ul className="leneege-navigation-submenu-list leneege-navigation-submenu">{children.map((child, i) => <li key={child.id || `${child.href}-${i}`} className={child.href === path ? "current-menu-item" : undefined}>{link(child)}</li>)}</ul>}

@@ -5,7 +5,7 @@ const has = (node, name) => (node.attribs?.class || '').split(/\s+/).includes(na
 function walk(nodes, visit) { for (const node of nodes || []) { visit(node); walk(node.children, visit); } }
 
 export default function ArticlePage({ html, content = {}, defaults, visualPreview = false }) {
-  const nodes = htmlToDOM(html);
+  const nodes = htmlToDOM(html.replaceAll('https://vanloese-kropsterapi.planway.com/', '/book/'));
   let body, title, image, imageLink;
   walk(nodes, (node) => {
     if (!body && has(node, 'the_content_wrapper')) body = node;

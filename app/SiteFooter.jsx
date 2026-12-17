@@ -43,7 +43,7 @@ export default function SiteFooter() {
               <a href={"/klinikker/"}>{"Klinikker"}</a>
             </li>
             <li>
-              <a href={"https://vanloese-kropsterapi.planway.com/"} target={"_blank"} rel={"noopener noreferrer"}>{"Book en tid"}</a>
+              <a href={"/book/"}>{"Book en tid"}</a>
             </li>
             <li>
               <a href={"/privatlivspolitik/"}>{"Privatlivspolitik"}</a>
