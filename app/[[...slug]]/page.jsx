@@ -3,20 +3,53 @@ import { join } from "node:path";
 import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import Homepage from "../Homepage";
+import AboutPage from "../AboutPage";
+import PricingPage from "../PricingPage";
+import TreatmentPage from "../TreatmentPage";
+import ArticlePage from "../ArticlePage";
+import ArticleListing from "../ArticleListing";
+import NewBlogPost from "../NewBlogPost";
+import WidgetPage from "../WidgetPage";
+import ContactPage from "../ContactPage";
+import { treatmentByPath, treatmentDefaults } from '../../cms/treatment-pages';
+import { articleByPath, articleDefaults, articlePages } from '../../cms/article-pages';
+import { widgetByPath, widgetDefaults, aboutWidgets } from '../../cms/widget-pages';
 import SiteHeader from "../SiteHeader";
 import SiteFooter from "../SiteFooter";
 import CookieConsent from "../CookieConsent";
 import BlogEnhancements from "../BlogEnhancements";
 import routes from "../content/routes.json";
 import { withFirstVisitValues } from "../consultation";
+import { contactValues } from "../contact-content";
 import { canonicalUrl, HOME_DESCRIPTION, OG_IMAGE } from "../seo";
 import { businessSchema, serializeJsonLd } from "../../lib/business-schema";
 import { REVIEW_NOINDEX_PATHS } from "../indexing";
 import introDefaults from "../content/home-intro.json";
 import { payloadEnabled } from '../../cms/runtime.js';
 
-export const dynamicParams = false;
+export const dynamicParams = true;
 export const revalidate = 60;
+
+async function consultationValues() {
+  if (!payloadEnabled()) return {};
+  try {
+    const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@payload-config')]);
+    return await (await getPayload({ config })).findGlobal({ slug: 'konsultation', depth: 0 });
+  } catch (error) {
+    console.error('Payload consultation values unavailable:', error.message);
+    return {};
+  }
+}
+
+async function getPublishedPost(slug) {
+  if (!payloadEnabled() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
+  try {
+    const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@payload-config')]);
+    const result = await (await getPayload({ config })).find({ collection: 'blog-posts', where: { slug: { equals: slug } }, limit: 1, depth: 1, overrideAccess: false });
+    return result.docs[0] || null;
+  } catch (error) { console.error('Payload blog post unavailable:', error.message); return null; }
+}
+
 
 export function generateStaticParams() {
   return [{ slug: [] }, ...Object.keys(routes).map((path) => ({ slug: path.split("/") }))];
@@ -26,10 +59,15 @@ export async function generateMetadata({ params }) {
   const { slug = [] } = await params;
   const path = slug.join("/");
   const page = routes[path];
+  if (slug[0] === 'blog' && slug.length === 2) {
+    const post = await getPublishedPost(slug[1]);
+    if (!post) return {};
+    return { title: post.title, description: post.excerpt, alternates: { canonical: canonicalUrl(path) } };
+  }
   if (path && !page) return {};
 
   const title = page?.title ?? "Kropsterapi i Vanløse | Lene Ege";
-  const description = page ? (page.description ? withFirstVisitValues(page.description) : null) : HOME_DESCRIPTION;
+  const description = page ? (page.description ? withFirstVisitValues(page.description, await consultationValues()) : null) : HOME_DESCRIPTION;
   return {
     title,
     description,
@@ -58,7 +96,21 @@ export default async function Page({ params }) {
   const { slug = [] } = await params;
   const path = slug.join("/");
   const page = routes[path];
-  if (path && !page) notFound();
+  const newPost = slug[0] === 'blog' && slug.length === 2 ? await getPublishedPost(slug[1]) : null;
+  if (path && !page && !newPost) notFound();
+
+  let payload;
+  let navigation;
+  if (payloadEnabled()) {
+    try {
+      const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@payload-config')]);
+      payload = await getPayload({ config });
+      navigation = await payload.findGlobal({ slug: 'navigation', depth: 1 });
+    } catch (error) {
+      console.error('Payload navigation unavailable:', error.message);
+    }
+  }
+  if (newPost) return <><a className="skip-link" href="#main">Spring til indhold</a><SiteHeader path="/blog/" navigation={navigation} /><CookieConsent /><NewBlogPost post={newPost} /><SiteFooter /></>;
 
   // Hero image of each page that has one; each name has an -optimized.webp next to the JPEG (see README).
   const heroImages = {
@@ -86,15 +138,63 @@ export default async function Page({ params }) {
   let content;
   if (page) {
     // These local snapshots contain the original page markup with scripts and event attributes removed.
-    const html = withFirstVisitValues(await readFile(join(process.cwd(), "app", "content", page.file), "utf8"));
-    content = <div id="Wrapper" tabIndex={-1} dangerouslySetInnerHTML={{ __html: html }} />;
+    let html = withFirstVisitValues(await readFile(join(process.cwd(), "app", "content", page.file), "utf8"), await consultationValues());
+    if (path === 'kontakt' && payload) {
+      try { html = contactValues(html, await payload.findGlobal({ slug: 'kontaktoplysninger', depth: 0 })); }
+      catch (error) { console.error('Payload contact content unavailable:', error.message); }
+    }
+    let aboutContent;
+    if (path === 'om-mig' && payload) {
+      try { aboutContent = await payload.findGlobal({ slug: 'om-mig', depth: 1 }); }
+      catch (error) { console.error('Payload about content unavailable:', error.message); }
+    }
+    let pricingContent;
+    if (path === 'priser' && payload) {
+      try { pricingContent = await payload.findGlobal({ slug: 'priser', depth: 1 }); }
+      catch (error) { console.error('Payload pricing content unavailable:', error.message); }
+    }
+    const treatment = treatmentByPath[path];
+    const article = articleByPath[path];
+    const widgetPage = widgetByPath[path];
+    let widgetContent;
+    if (widgetPage && payload) {
+      try { widgetContent = await payload.findGlobal({ slug: widgetPage.slug, depth: 1 }); }
+      catch (error) { console.error('Payload page content unavailable:', error.message); }
+    }
+    let articleListing, newPosts = [];
+    if (payload && (path === 'blog' || path.startsWith('author/') || path.startsWith('category/'))) {
+      const entries = await Promise.all(articlePages.filter((item) => item.path !== 'klinikker').map(async (item) => {
+        try { return [item.path, await payload.findGlobal({ slug: item.slug, depth: 1 })]; }
+        catch (error) { console.error(`Payload article ${item.path} unavailable:`, error.message); return [item.path, {}]; }
+      }));
+      articleListing = Object.fromEntries(entries);
+      if (path === 'blog') {
+        try {
+          let result, pageNumber = 1;
+          do {
+            result = await payload.find({ collection: 'blog-posts', overrideAccess: false, page: pageNumber, limit: 100, depth: 1, sort: '-createdAt' });
+            newPosts.push(...result.docs); pageNumber += 1;
+          } while (result.hasNextPage);
+        }
+        catch (error) { console.error('Payload blog posts unavailable:', error.message); }
+      }
+    }
+    let articleContent;
+    if (article && payload) {
+      try { articleContent = await payload.findGlobal({ slug: article.slug, depth: 1 }); }
+      catch (error) { console.error('Payload article content unavailable:', error.message); }
+    }
+    let treatmentContent;
+    if (treatment && payload) {
+      try { treatmentContent = await payload.findGlobal({ slug: treatment.slug, depth: 1 }); }
+      catch (error) { console.error('Payload treatment content unavailable:', error.message); }
+    }
+    content = path === 'om-mig' ? <div id="Wrapper" tabIndex={-1}><AboutPage html={html} content={aboutContent} cvDefaults={widgetDefaults(aboutWidgets).map(({ id, text }) => ({ id, text }))} /></div> : path === 'priser' ? <PricingPage html={html} content={pricingContent} consultation={await consultationValues()} /> : treatment ? <TreatmentPage html={html} content={treatmentContent} defaults={treatmentDefaults(treatment)} page={treatment} extraDefaults={widgetDefaults(treatment).map(({ id, text }) => ({ id, text }))} /> : article ? <ArticlePage html={html} content={articleContent} defaults={articleDefaults(article)} /> : path === 'kontakt' ? <ContactPage html={html} content={widgetContent} /> : widgetPage ? <WidgetPage html={html} page={widgetPage} content={widgetContent} defaults={widgetDefaults(widgetPage).map(({ id, text }) => ({ id, text }))} /> : articleListing ? <ArticleListing html={html} articles={articleListing} newPosts={newPosts} /> : <div id="Wrapper" tabIndex={-1} dangerouslySetInnerHTML={{ __html: html }} />;
   } else {
     let intro = { heading: introDefaults.heading, ...Object.fromEntries(introDefaults.paragraphs.map((text, i) => [`paragraph${i + 1}`, text])) };
-    if (payloadEnabled()) {
+    if (payload) {
       try {
-        const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@payload-config')]);
-        const payload = await getPayload({ config });
-        intro = await payload.findGlobal({ slug: 'forside-introduktion', depth: 0 });
+        intro = await payload.findGlobal({ slug: 'forside-introduktion', depth: 1 });
       } catch (error) {
         console.error('Payload content unavailable:', error.message);
       }
@@ -115,7 +215,7 @@ export default async function Page({ params }) {
   return (
     <>
       <a className="skip-link" href={page ? "#Wrapper" : "#main"}>Spring til indhold</a>
-      <SiteHeader path={path ? `/${path}/` : "/"} />
+      <SiteHeader path={path ? `/${path}/` : "/"} navigation={navigation} />
       <CookieConsent />
       {businessSchema(path) && (
         <script

@@ -10,6 +10,7 @@ export default async function Page() {
   const payload = await getPayload({ config });
   const { user } = await payload.auth({ headers: await headers() });
   if (!user) notFound();
-  const intro = await payload.findGlobal({ slug: 'forside-introduktion', user, overrideAccess: false, depth: 0 });
-  return <Preview initialData={intro} />;
+  const intro = await payload.findGlobal({ slug: 'forside-introduktion', user, overrideAccess: false, depth: 1 });
+  const navigation = await payload.findGlobal({ slug: 'navigation', user, overrideAccess: false, depth: 1 });
+  return <Preview initialData={intro} navigation={navigation} />;
 }

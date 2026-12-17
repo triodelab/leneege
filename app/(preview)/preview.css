@@ -3,6 +3,7 @@
 .lene-preview .intro-reveal-ready { opacity: 1 !important; transform: none !important; }
 .lene-preview [data-visual-field] { position: relative; }
 .lene-preview .lene-note-anchor { position: absolute; inset: 0; pointer-events: none; }
+.lene-preview [data-visual-field="richHeading"], .lene-preview [data-visual-field="richBody"] p { position: relative; }
 .lene-note-tools { position: fixed; z-index: 9998; top: 12px; right: 12px; display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 8px; background: #f4eadb; color: #205c53; font: 14px sans-serif; box-shadow: 0 2px 12px #0003; }
 .lene-preview .lene-note-tools button, .lene-preview .lene-note-actions button { border: 0; border-radius: 5px; padding: 9px 12px; background: #205c53; color: white; font: 14px sans-serif; cursor: pointer; }
 .lene-note-tools details { position: relative; }.lene-note-tools summary { cursor: pointer; padding: 8px; }.lene-note-tools ul { position: absolute; top: 100%; right: 0; width: 260px; max-height: 40vh; overflow: auto; list-style: none; margin: 0; padding: 8px; border-radius: 6px; background: #f4eadb; box-shadow: 0 4px 14px #0003; }.lene-preview .lene-note-tools li button { width: 100%; margin: 3px 0; text-align: left; }

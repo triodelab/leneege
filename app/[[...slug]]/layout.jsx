@@ -19,7 +19,7 @@ export const metadata = {
 
 export default async function RootLayout({ children, params }) {
   const { slug = [] } = await params;
-  const page = routes[slug.join("/")];
+  const page = routes[slug.join("/")] ?? (slug[0] === 'blog' && slug.length === 2 ? routes.blog : undefined);
   return (
     <html lang="da">
       <head>

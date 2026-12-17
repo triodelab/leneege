@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { defaultNavigation } from "../cms/navigation.js";
 
-export default function SiteHeader({ path = "/" }) {
+export default function SiteHeader({ path = "/", navigation }) {
   const [open, setOpen] = useState(false);
   const [sticky, setSticky] = useState(false);
   const toggle = useRef(null);
@@ -43,113 +44,32 @@ export default function SiteHeader({ path = "/" }) {
     if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
   }
 
+  const items = navigation?.items?.length ? navigation.items : defaultNavigation;
+  const fontSize = Number(navigation?.fontSize);
+  function menu() {
+    return items.map((item, index) => {
+      const current = item.href === path;
+      const children = item.children || [];
+      const classes = [current && "current-menu-item", children.length > 0 && "menu-item-has-children"].filter(Boolean).join(" ") || undefined;
+      const link = (entry) => <a href={entry.href} aria-current={entry.href === path ? "page" : undefined} target={entry.newWindow ? "_blank" : undefined} rel={entry.newWindow ? "noopener noreferrer" : undefined}>{entry.label}</a>;
+      return <li key={item.id || `${item.href}-${index}`} className={classes}>
+        {link(item)}
+        {children.length > 0 && <ul className="leneege-navigation-submenu-list leneege-navigation-submenu">{children.map((child, i) => <li key={child.id || `${child.href}-${i}`} className={child.href === path ? "current-menu-item" : undefined}>{link(child)}</li>)}</ul>}
+      </li>;
+    });
+  }
+
   return (
-    <header className={sticky ? "leneege-navigation leneege-navigation-is-sticky" : "leneege-navigation"} onBlur={closeAfterFocusLeaves}>
-      <div className={"leneege-navigation-shell"}>
-        <button className={"leneege-navigation-toggle"} type={"button"} aria-controls={"leneege-navigation-mobile-menu"} aria-expanded={open} ref={toggle} onClick={() => setOpen((previous) => !previous)}>
-          <span className={"screen-reader-text"}>{open ? "Luk menu" : "Åbn menu"}</span>
-          <span aria-hidden={"true"} />
-          <span aria-hidden={"true"} />
-          <span aria-hidden={"true"} />
+    <header className={sticky ? "leneege-navigation leneege-navigation-is-sticky" : "leneege-navigation"} onBlur={closeAfterFocusLeaves} style={fontSize >= 10 && fontSize <= 22 ? { "--navigation-font-size": `${fontSize}px` } : undefined}>
+      <div className="leneege-navigation-shell">
+        <button className="leneege-navigation-toggle" type="button" aria-controls="leneege-navigation-mobile-menu" aria-expanded={open} ref={toggle} onClick={() => setOpen((previous) => !previous)}>
+          <span className="screen-reader-text">{open ? "Luk menu" : "Åbn menu"}</span>
+          <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
         </button>
-        <nav className={"leneege-navigation-desktop"} aria-label={"Hovedmenu"}>
-          <ul className={"leneege-navigation-menu"}>
-            <li className={path === "/" ? "current-menu-item" : undefined}>
-              <a href={"/"} aria-current={path === "/" ? "page" : undefined}>{"Forside"}</a>
-            </li>
-            <li className={path === "/ydelser/" ? "menu-item-has-children current-menu-item" : "menu-item-has-children"}>
-              <a href="/ydelser/" aria-current={path === "/ydelser/" ? "page" : undefined}>{"Ydelser"}</a>
-              <ul className={"leneege-navigation-submenu-list leneege-navigation-submenu"}>
-                <li className={path === "/ydelser/" ? "current-menu-item" : undefined}>
-                  <a href="/ydelser/" aria-current={path === "/ydelser/" ? "page" : undefined}>{"Alle ydelser"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/kropsterapi/" aria-current={path === "/ydelser/kropsterapi/" ? "page" : undefined}>{"Stress, angst og uro"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/traumeterapi/" aria-current={path === "/ydelser/traumeterapi/" ? "page" : undefined}>{"Traumeterapi"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/se-terapi/" aria-current={path === "/ydelser/se-terapi/" ? "page" : undefined}>{"SE-terapi"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/smertebehandling/" aria-current={path === "/ydelser/smertebehandling/" ? "page" : undefined}>{"Smerter"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/ptsd-behandling/" aria-current={path === "/ydelser/ptsd-behandling/" ? "page" : undefined}>{"PTSD og kompleks PTSD"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/egenterapi/" aria-current={path === "/ydelser/egenterapi/" ? "page" : undefined}>{"Egenterapi for terapeuter og psykologer"}</a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href={"https://vanloese-kropsterapi.planway.com/"} target={"_blank"} rel={"noopener noreferrer"}>{"Book en tid"}</a>
-            </li>
-            <li className={path === "/priser/" ? "current-menu-item" : undefined}>
-              <a href="/priser/" aria-current={path === "/priser/" ? "page" : undefined}>{"Priser"}</a>
-            </li>
-            <li className={path === "/om-mig/" ? "current-menu-item" : undefined}>
-              <a href="/om-mig/" aria-current={path === "/om-mig/" ? "page" : undefined}>{"Om mig"}</a>
-            </li>
-            <li className={path === "/blog/" ? "current-menu-item" : undefined}>
-              <a href="/blog/" aria-current={path === "/blog/" ? "page" : undefined}>{"Blog"}</a>
-            </li>
-            <li className={path === "/kontakt/" ? "current-menu-item" : undefined}>
-              <a href="/kontakt/" aria-current={path === "/kontakt/" ? "page" : undefined}>{"Kontakt"}</a>
-            </li>
-          </ul>
-        </nav>
+        <nav className="leneege-navigation-desktop" aria-label="Hovedmenu"><ul className="leneege-navigation-menu">{menu()}</ul></nav>
       </div>
-      <nav id={"leneege-navigation-mobile-menu"} className={"leneege-navigation-mobile"} aria-label={"Mobilmenu"} hidden={!open}>
-        <div className={"leneege-navigation-shell"}>
-          <ul className={"leneege-navigation-mobile-list"}>
-            <li className={path === "/" ? "current-menu-item" : undefined}>
-              <a href={"/"} aria-current={path === "/" ? "page" : undefined}>{"Forside"}</a>
-            </li>
-            <li className={path === "/ydelser/" ? "menu-item-has-children current-menu-item" : "menu-item-has-children"}>
-              <a href="/ydelser/" aria-current={path === "/ydelser/" ? "page" : undefined}>{"Ydelser"}</a>
-              <ul className={"leneege-navigation-submenu-list leneege-navigation-submenu"}>
-                <li className={path === "/ydelser/" ? "current-menu-item" : undefined}>
-                  <a href="/ydelser/" aria-current={path === "/ydelser/" ? "page" : undefined}>{"Alle ydelser"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/kropsterapi/" aria-current={path === "/ydelser/kropsterapi/" ? "page" : undefined}>{"Stress, angst og uro"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/traumeterapi/" aria-current={path === "/ydelser/traumeterapi/" ? "page" : undefined}>{"Traumeterapi"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/se-terapi/" aria-current={path === "/ydelser/se-terapi/" ? "page" : undefined}>{"SE-terapi"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/smertebehandling/" aria-current={path === "/ydelser/smertebehandling/" ? "page" : undefined}>{"Smerter"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/ptsd-behandling/" aria-current={path === "/ydelser/ptsd-behandling/" ? "page" : undefined}>{"PTSD og kompleks PTSD"}</a>
-                </li>
-                <li>
-                  <a href="/ydelser/egenterapi/" aria-current={path === "/ydelser/egenterapi/" ? "page" : undefined}>{"Egenterapi for terapeuter og psykologer"}</a>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <a href={"https://vanloese-kropsterapi.planway.com/"} target={"_blank"} rel={"noopener noreferrer"}>{"Book en tid"}</a>
-            </li>
-            <li className={path === "/priser/" ? "current-menu-item" : undefined}>
-              <a href="/priser/" aria-current={path === "/priser/" ? "page" : undefined}>{"Priser"}</a>
-            </li>
-            <li className={path === "/om-mig/" ? "current-menu-item" : undefined}>
-              <a href="/om-mig/" aria-current={path === "/om-mig/" ? "page" : undefined}>{"Om mig"}</a>
-            </li>
-            <li className={path === "/blog/" ? "current-menu-item" : undefined}>
-              <a href="/blog/" aria-current={path === "/blog/" ? "page" : undefined}>{"Blog"}</a>
-            </li>
-            <li className={path === "/kontakt/" ? "current-menu-item" : undefined}>
-              <a href="/kontakt/" aria-current={path === "/kontakt/" ? "page" : undefined}>{"Kontakt"}</a>
-            </li>
-          </ul>
-        </div>
+      <nav id="leneege-navigation-mobile-menu" className="leneege-navigation-mobile" aria-label="Mobilmenu" hidden={!open}>
+        <div className="leneege-navigation-shell"><ul className="leneege-navigation-mobile-list">{menu()}</ul></div>
       </nav>
     </header>
   );

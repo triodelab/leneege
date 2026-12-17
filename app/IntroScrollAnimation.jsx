@@ -7,7 +7,7 @@ export default function IntroScrollAnimation() {
     if (!("IntersectionObserver" in window)) return;
 
     const elements = document.querySelectorAll(
-      ".elementor-element-137f9bd h2, .elementor-element-941a239 p"
+      ".elementor-element-137f9bd h2, .elementor-element-137f9bd .home-intro-rich-heading, .elementor-element-941a239 p"
     );
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {

@@ -11,8 +11,8 @@
     "css:reference": "node scripts/prune-reference-css.mjs",
     "css:blocks": "node scripts/trim-wordpress-blocks.mjs",
     "css:routes": "node scripts/build-route-styles.mjs",
-    "predev": "npm run css:reference && npm run css:blocks && npm run css:routes",
-    "prebuild": "npm run css:reference && npm run css:blocks && npm run css:routes"
+    "predev": "pnpm run css:reference && pnpm run css:blocks && pnpm run css:routes",
+    "prebuild": "pnpm run css:reference && pnpm run css:blocks && pnpm run css:routes"
   },
   "type": "module",
   "dependencies": {
@@ -20,9 +20,12 @@
     "@payloadcms/db-sqlite": "^3.96.0",
     "@payloadcms/live-preview-react": "^3.96.0",
     "@payloadcms/next": "^3.96.0",
+    "@payloadcms/richtext-lexical": "3.96.0",
+    "@payloadcms/storage-vercel-blob": "3.96.0",
     "@payloadcms/ui": "^3.96.0",
     "@vercel/functions": "^3.11.4",
     "graphql": "^16.15.0",
+    "html-react-parser": "^6.1.12",
     "next": "^16.4.5",
     "payload": "^3.96.0",
     "pg": "^8.23.1",
