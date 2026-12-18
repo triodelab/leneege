@@ -1,8 +1,11 @@
 import { defaultLogos } from '../cms/homepage-fields';
 
+const legacyVanloeseLogo = '/media/leneege.com/wp-content/uploads/2022/12/2-1.png';
+const correctedVanloeseLogo = '/media/vanloese-kropsterapi-blaa.png';
+
 export default function CredentialMarquee({ logos, visualPreview = false, staticGrid = false }) {
   const items = (Array.isArray(logos) && logos.length ? logos : defaultLogos).map((logo) => ({
-    src: typeof logo.image === 'object' && logo.image?.url ? logo.image.url : (logo.legacySrc?.startsWith('/media/') ? logo.legacySrc : ''),
+    src: typeof logo.image === 'object' && logo.image?.url ? logo.image.url : (logo.legacySrc === legacyVanloeseLogo ? correctedVanloeseLogo : logo.legacySrc?.startsWith('/media/') ? logo.legacySrc : ''),
     alt: logo.alt,
   })).filter((logo) => logo.src);
   if (staticGrid) return <div className="credential-grid" role="group" aria-label="Uddannelse og faglige tilknytninger" data-visual-field={visualPreview ? 'credentialLogos' : undefined}>

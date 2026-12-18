@@ -20,7 +20,7 @@ export const defaultLogos = [
   { legacySrc: '/media/kp-logo-dk-sort.png', alt: 'Københavns Professionshøjskole' },
   { legacySrc: '/media/manuvision-certificeret-kropsterapeut.png', alt: 'Certificeret Manuvision kropsterapeut' },
   { legacySrc: '/media/leneege.com/wp-content/uploads/2022/12/1-2.png', alt: 'DAKOBE Registreret Alternativ Behandler' },
-  { legacySrc: '/media/leneege.com/wp-content/uploads/2022/12/2-1.png', alt: 'Vanløse Kropsterapi' },
+  { legacySrc: '/media/vanloese-kropsterapi-blaa.png', alt: 'Vanløse Kropsterapi' },
 ];
 
 const faqLinks = {

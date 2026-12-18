@@ -427,7 +427,7 @@ body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { bac
   .therapy-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .therapy-row:nth-child(even) .therapy-row-image { order: 0; }
 }
-.therapy-content + .elementor-top-section { margin-top: 0 !important; }
+.therapy-content + .elementor-top-section { margin-top: 0 !important; padding-top: clamp(48px, 6vw, 80px) !important; }
 .therapy-row-copy :is(h2, h3) span { color: inherit !important; font-size: inherit !important; }
 .therapy-row-copy :is(h2, h3)[style] { margin: 0 0 18px !important; }
 .therapy-row-copy ul { margin: 0 0 18px 1.25em; text-align: left; }
@@ -451,13 +451,13 @@ body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { bac
 .elementor .therapy-booking-button:hover, .therapy-booking-cta .therapy-booking-button:hover { background: #3c5c55; color: #fff; }
 .therapy-content + .elementor-top-section > .elementor-container > .elementor-column > .elementor-widget-wrap { margin-top: 0 !important; }
 .therapy-booking-cta {
-  max-width: 1130px; margin: 40px auto 80px; padding: 80px 40px;
+  max-width: 1130px; margin: clamp(48px, 6vw, 80px) auto 80px; padding: 80px 40px;
   border-radius: 12px; text-align: center; color: #fff;
   background: linear-gradient(rgb(102 81 91 / 75%), rgb(102 81 91 / 75%)), url('/media/leneege.com/wp-content/uploads/2022/10/traume-optimized.webp') center / cover;
   box-shadow: 0 10px 40px -20px #54595f;
 }
 .therapy-booking-cta h2 { color: #fff; font-size: 22px; line-height: 1.3; }
-@media (max-width: 767px) { .therapy-booking-cta { margin: 24px 20px 48px; padding: 48px 20px; } }
+@media (max-width: 767px) { .therapy-booking-cta { margin: 48px 20px; padding: 48px 20px; } }
 
 /* Keep the treatment image's subject visible in the wide crop. */
 .therapy-row-image img[src*="kropsterapi-2-e1666707186181"] { object-position: center 20%; }
@@ -563,6 +563,9 @@ body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { bac
 /* A quieter rhythm on the about page. */
 .elementor-73 #min-tilgang { background: #f5ecdf; }
 .elementor-73 .elementor-element-7d5c495 > .elementor-container { align-items: center; gap: clamp(24px, 4vw, 60px); }
+.elementor-73 .elementor-element-8aa571f > .elementor-widget-container { max-width: 58ch; text-align: left; }
+.elementor-73 .elementor-element-8aa571f p { font-family: Roboto, sans-serif; font-size: clamp(16px, 1.15vw, 18px); font-weight: 400; line-height: 1.75; margin: 0 0 1.2em; }
+.elementor-73 .elementor-element-8aa571f p:last-child { margin-bottom: 0; }
 .elementor-73 .elementor-element-7f0c316 img { max-width: 390px; height: auto; min-height: 0; object-fit: contain; margin-inline: auto; }
 .elementor-73 .elementor-element-44cac20 > .elementor-widget-wrap,
 .elementor-73 .elementor-element-7f0c316,

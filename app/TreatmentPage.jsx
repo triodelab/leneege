@@ -4,6 +4,8 @@ import EditableRichText, { hasRichText } from './EditableRichText';
 import { getWidgets } from './widget-markup';
 
 const hasClass = (node, name) => (node.attribs?.class || '').split(/\s+/).includes(name);
+const defaultBookingTitle = 'Book kropsterapi med det samme';
+const defaultBookingBody = 'Anbefaler, at du booker den første session. Herefter kan vi finde ud af, hvordan vi kan tilrettelægge et forløb som passer dig.';
 function walk(nodes, visit) { for (const node of nodes || []) { visit(node); walk(node.children, visit); } }
 
 export default function TreatmentPage({ html, content = {}, defaults, visualPreview = false, page, extraDefaults = [] }) {
@@ -47,14 +49,14 @@ export default function TreatmentPage({ html, content = {}, defaults, visualPrev
       const Tag = node.name;
       return <Tag {...attributesToProps(node.attribs)} data-visual-field={visualPreview ? 'heroTitle' : undefined}>{content.heroTitle?.trim() || domToReact(node.children)}</Tag>;
     }
-    if (node === bookingTitle && (content.ctaTitle?.trim() || visualPreview)) {
+    if (node === bookingTitle) {
       const Tag = node.name;
-      return <Tag {...attributesToProps(node.attribs)} data-visual-field={visualPreview ? 'ctaTitle' : undefined}>{content.ctaTitle?.trim() || domToReact(node.children)}</Tag>;
+      return <Tag {...attributesToProps(node.attribs)} data-visual-field={visualPreview ? 'ctaTitle' : undefined}>{content.ctaTitle?.trim() || (!bookingBody ? defaultBookingTitle : domToReact(node.children))}</Tag>;
     }
     if (node === bookingBody && (content.ctaBody?.trim() || visualPreview)) return <p {...attributesToProps(node.attribs)} style={{ whiteSpace: 'pre-line' }} data-visual-field={visualPreview ? 'ctaBody' : undefined}>{content.ctaBody?.trim() || domToReact(node.children)}</p>;
     if (node === bookingLink) {
       const href = /^(https:\/\/|\/(?!\/))/i.test(content.ctaUrl || '') ? bookingHref(content.ctaUrl) : node.attribs.href;
-      return <>{!bookingBody && content.ctaBody?.trim() && <p style={{ whiteSpace: 'pre-line' }}>{content.ctaBody}</p>}<a {...attributesToProps(node.attribs)} href={href} target={href === '/book/' ? undefined : node.attribs.target} data-visual-field={visualPreview ? 'ctaButton' : undefined}>{buttonLabel(content.ctaButton?.trim()) || domToReact(node.children)}</a></>;
+      return <>{!bookingBody && <p style={{ whiteSpace: 'pre-line' }} data-visual-field={visualPreview ? 'ctaBody' : undefined}>{content.ctaBody?.trim() || defaultBookingBody}</p>}<a {...attributesToProps(node.attribs)} href={href} target={href === '/book/' ? undefined : node.attribs.target} data-visual-field={visualPreview ? 'ctaButton' : undefined}>{buttonLabel(content.ctaButton?.trim()) || domToReact(node.children)}</a></>;
     }
     if (copies.has(node)) {
       const index = copies.get(node), key = `row${index + 1}Text`, value = content[key];
