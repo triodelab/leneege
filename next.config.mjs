@@ -1,6 +1,8 @@
 import { withPayload } from '@payloadcms/next/withPayload';
 import { payloadEnabled } from './cms/runtime.js';
 
+const legacyLocale = ':locale(en|es|fr|de|ar|zh|ja|pt|ru|it)';
+
 const nextConfig = {
   devIndicators: false,
   trailingSlash: true,
@@ -22,6 +24,10 @@ const nextConfig = {
         // The public Vercel hostname is a review copy; the custom domain remains canonical.
         source: "/:path*",
         has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/:area(admin|editor-preview)/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
@@ -73,25 +79,20 @@ const nextConfig = {
         destination: "/sitemap.xml",
         permanent: true,
       },
+      ...[
+        ["/book-en-tid/", "/book/"],
+        ["/ydelser/traumaterapi/", "/ydelser/traumeterapi/"],
+        ["/ydelser/sportbehandling/", "/ydelser/"],
+        ["/services/", "/ydelser/"],
+        ["/contact/", "/kontakt/"],
+      ].flatMap(([source, destination]) => [
+        { source, destination, permanent: true },
+        { source: `/${legacyLocale}${source}`, destination, permanent: true },
+      ]),
       {
-        source: "/book-en-tid/",
-        destination: "https://vanloese-kropsterapi.planway.com/",
-        permanent: false,
-      },
-      {
-        source: "/ydelser/sportbehandling/",
-        destination: "/ydelser/",
-        permanent: true,
-      },
-      {
-        source: "/contact/",
-        destination: "/kontakt/",
-        permanent: true,
-      },
-      {
-        source: "/:locale(en|es|fr|de|ar|zh|ja|pt|ru|it)/:path*/",
+        source: `/${legacyLocale}/:path*/`,
         destination: "/:path*/",
-        permanent: false,
+        permanent: true,
       },
     ];
   },

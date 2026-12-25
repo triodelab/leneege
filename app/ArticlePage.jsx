@@ -1,13 +1,15 @@
 import { htmlToDOM, domToReact, attributesToProps } from 'html-react-parser';
 import EditableRichText, { hasRichText } from './EditableRichText';
+import { articleSchema, serializeJsonLd } from '../lib/business-schema';
 
 const has = (node, name) => (node.attribs?.class || '').split(/\s+/).includes(name);
 function walk(nodes, visit) { for (const node of nodes || []) { visit(node); walk(node.children, visit); } }
 
-export default function ArticlePage({ html, content = {}, defaults, visualPreview = false }) {
+export default function ArticlePage({ html, content = {}, defaults, visualPreview = false, path }) {
   const nodes = htmlToDOM(html.replaceAll('https://vanloese-kropsterapi.planway.com/', '/book/'));
-  let body, title, image, imageLink;
+  let body, title, image, imageLink, datePublished;
   walk(nodes, (node) => {
+    if (node.name === 'time' && node.attribs.itemprop === 'datePublished') datePublished = node.attribs.datetime;
     if (!body && has(node, 'the_content_wrapper')) body = node;
     if (node.attribs?.id === 'Subheader') walk([node], (child) => { if (has(child, 'title')) title = child; });
     if (!image && node.name === 'img' && has(node, 'wp-post-image')) {
@@ -17,6 +19,8 @@ export default function ArticlePage({ html, content = {}, defaults, visualPrevie
     }
   });
   const options = { replace(node) {
+    // Retire the hidden WordPress publisher logo and its obsolete microdata.
+    if (node.attribs?.itemprop === 'publisher' && node.attribs.style === 'display:none;') return <></>;
     if (node === body && (visualPreview || (hasRichText(content.articleBody) && JSON.stringify(content.articleBody) !== JSON.stringify(defaults)))) {
       const changed = hasRichText(content.articleBody) && JSON.stringify(content.articleBody) !== JSON.stringify(defaults);
       return <div {...attributesToProps(node.attribs)} data-visual-field={visualPreview ? 'articleBody' : undefined}>{changed ? <EditableRichText data={content.articleBody} /> : domToReact(node.children)}</div>;
@@ -31,5 +35,12 @@ export default function ArticlePage({ html, content = {}, defaults, visualPrevie
       return <img {...attributesToProps(node.attribs)} src={source?.url || node.attribs.src} srcSet={source?.url ? undefined : node.attribs.srcset} alt={source?.alt || node.attribs.alt || ''} width={source?.width || node.attribs.width} height={source?.height || node.attribs.height} data-visual-field={visualPreview ? 'featuredImage' : undefined} />;
     }
   } };
-  return <div id="Wrapper" tabIndex={-1}>{domToReact(nodes, options)}</div>;
+  const headline = content.articleTitle?.trim() || title?.children.map(child => child.data).join('').trim();
+  const schema = path?.startsWith('uncategorized/') && headline && articleSchema(path, {
+    headline, datePublished, image: content.featuredImage?.url || image?.attribs.src,
+  });
+  return <div id="Wrapper" tabIndex={-1}>
+    {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />}
+    {domToReact(nodes, options)}
+  </div>;
 }

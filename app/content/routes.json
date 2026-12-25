@@ -33,7 +33,7 @@
     "title": "Kontakt Lene Ege | Kropsterapi i Vanløse",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-75 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-75 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-75",
     "file": "kontakt.html",
-    "description": "Kontakt Lene Ege, Vanløse Kropsterapi, Jernbane Allé 34, 2720 Vanløse. Ring, skriv eller book tid. Åbningstid 8-17, lør/søn efter aftale."
+    "description": "Kontakt Lene Ege om kropsterapi i Vanløse eller hos Limbra i Sola. Find telefon, mail, adresse og booking for begge klinikker."
   },
   "om-mig": {
     "title": "Om Lene Ege | Kropsterapeut og traumeterapeut",
@@ -45,7 +45,7 @@
     "title": "Priser | Kropsterapi hos Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-99 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-99 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-99",
     "file": "priser.html",
-    "description": "Priser hos Lene Ege i Vanløse: første konsultation varer {{FIRST_VISIT_MINUTES}} minutter og koster {{FIRST_VISIT_PRICE}} kr. med samtale og kropsterapeutisk behandling. Se også videre forløb."
+    "description": "Første konsultation hos Lene Ege i Vanløse varer {{FIRST_VISIT_MINUTES}} minutter og koster {{FIRST_VISIT_PRICE}} kr. Se prisen på opfølgende behandling, tilskud og afbudsregler."
   },
   "privatlivspolitik": {
     "title": "Privatlivspolitik – Kropsterapeut Lene Ege",
@@ -153,12 +153,12 @@
     "title": "Kropsterapi ved stress, angst og uro | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-368 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-368 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-368",
     "file": "ydelser--stress-angst-og-uro.html",
-    "description": "Kropsterapi ved stress, angst og uro med fokus på kroppens reaktioner og nervesystemet."
+    "description": "Hvordan mærkes stress, angst og uro i kroppen? Læs om, hvordan Lene Ege arbejder med åndedræt, berøring og kroppens signaler i Vanløse."
   },
   "ydelser/kropsterapi-ved-kraeft": {
     "title": "Kropsterapi ved kræft | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-368 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-368 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-368",
     "file": "ydelser--kropsterapi-ved-kraeft.html",
-    "description": "Kropsterapi som støtte under og efter et kræftforløb i Vanløse."
+    "description": "Læs om kropsterapi under og efter et kræftforløb. Lene Ege fortæller, hvordan en behandling i Vanløse kan tilpasses din situation og dine grænser."
   }
 }

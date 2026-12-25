@@ -1,12 +1,16 @@
 import routes from "./content/routes.json";
 import { canonicalUrl, isIndexableEnvironment } from "./seo";
-import { REVIEW_NOINDEX_PATHS } from "./indexing";
+import { NOINDEX_PATHS } from "./indexing";
 import { payloadEnabled } from '../cms/runtime.js';
+
+// Pick up newly published posts without a new deployment.
+export const revalidate = 300;
 
 export default async function sitemap() {
   if (!isIndexableEnvironment()) return [];
-  // The privacy notice is a review draft until its controller and retention details are confirmed.
-  const entries = ["", ...Object.keys(routes).filter((path) => !REVIEW_NOINDEX_PATHS.has(path))].map((path) => ({ url: canonicalUrl(path) }));
+  const entries = ["", "book", ...Object.keys(routes)]
+    .filter((path) => !NOINDEX_PATHS.has(path))
+    .map((path) => ({ url: canonicalUrl(path) }));
   if (payloadEnabled()) {
     try {
       const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@payload-config')]);

@@ -13,7 +13,7 @@ The homepage, header, and footer are JSX components in `app/`. The remaining pag
 
 The first consultation's duration and price are shared by the homepage, prices page, treatment pages, and prices-page search description in `app/content/consultation.json`. Update those values together there and rebuild when they change. The `{{FIRST_VISIT_MINUTES}}` and `{{FIRST_VISIT_PRICE}}` placeholders in the local HTML snapshots and route description are replaced during rendering.
 
-Booking links go to Planway, including the legacy booking URL. Cookie choices are saved in the browser.
+Booking links and the legacy booking URL lead to `/book/`, where Planway is embedded. Cookie choices are saved in the browser.
 
 ## Contact and comments
 
@@ -46,7 +46,7 @@ Replace the sender with an address on a domain verified in Resend and confirm th
 
 ## Search indexing
 
-Production pages use `https://leneege.com/` for canonical URLs and publish `/sitemap.xml`. The former WordPress sitemap URLs redirect to the new sitemap. The existing language-prefixed redirects remain temporary until the translation strategy is confirmed.
+Production pages use `https://leneege.com/` for canonical URLs and publish `/sitemap.xml`. The sitemap includes booking and published blog posts and revalidates after five minutes. The old author and category archives remain accessible with `noindex, follow`. The former WordPress sitemap URLs redirect to the new sitemap. Obsolete language-prefixed URLs redirect permanently to the Danish pages.
 
 Development builds and Vercel preview builds include a `noindex, nofollow` robots directive. For other preview hosts, set `SITE_INDEXING=disabled` when building the application. Production hosting must redirect HTTP and the www hostname to `https://leneege.com`. After deployment, check the redirects and submit the new sitemap in Search Console.
 

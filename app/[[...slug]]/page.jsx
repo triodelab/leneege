@@ -1,3 +1,4 @@
+import { cache } from "react";
 import BookingPage from "../BookingPage";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -23,8 +24,8 @@ import routes from "../content/routes.json";
 import { withFirstVisitValues } from "../consultation";
 import { contactValues } from "../contact-content";
 import { canonicalUrl, HOME_DESCRIPTION, OG_IMAGE } from "../seo";
-import { businessSchema, serializeJsonLd } from "../../lib/business-schema";
-import { REVIEW_NOINDEX_PATHS } from "../indexing";
+import { articleSchema, breadcrumbSchema, businessSchema, serializeJsonLd } from "../../lib/business-schema";
+import { NOINDEX_PATHS } from "../indexing";
 import introDefaults from "../content/home-intro.json";
 import { payloadEnabled } from '../../cms/runtime.js';
 
@@ -42,15 +43,14 @@ async function consultationValues() {
   }
 }
 
-async function getPublishedPost(slug) {
+const getPublishedPost = cache(async (slug) => {
   if (!payloadEnabled() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
   try {
     const [{ getPayload }, { default: config }] = await Promise.all([import('payload'), import('@payload-config')]);
     const result = await (await getPayload({ config })).find({ collection: 'blog-posts', where: { slug: { equals: slug } }, limit: 1, depth: 1, overrideAccess: false });
     return result.docs[0] || null;
   } catch (error) { console.error('Payload blog post unavailable:', error.message); return null; }
-}
-
+});
 
 export function generateStaticParams() {
   return [{ slug: [] }, ...Object.keys(routes).map((path) => ({ slug: path.split("/") }))];
@@ -60,28 +60,27 @@ export async function generateMetadata({ params }) {
   const { slug = [] } = await params;
   const path = slug.join("/");
   const page = routes[path];
-  if (slug[0] === 'blog' && slug.length === 2) {
-    const post = await getPublishedPost(slug[1]);
-    if (!post) return {};
-    return { title: post.title, description: post.excerpt, alternates: { canonical: canonicalUrl(path) } };
-  }
-  if (path === "book") return { title: "Book en tid | Lene Ege", alternates: { canonical: canonicalUrl(path) } };
-  if (path && !page) return {};
+  const post = slug[0] === 'blog' && slug.length === 2 ? await getPublishedPost(slug[1]) : null;
+  const booking = path === "book";
+  if (path && !page && !post && !booking) return {};
 
-  const title = page?.title ?? "Kropsterapi i Vanløse | Lene Ege";
-  const description = page ? (page.description ? withFirstVisitValues(page.description, await consultationValues()) : null) : HOME_DESCRIPTION;
+  const title = booking ? "Book tid til kropsterapi i Vanløse | Lene Ege"
+    : post?.title ?? page?.title ?? "Kropsterapi i Vanløse | Lene Ege";
+  const description = booking ? "Book en tid hos Lene Ege i Vanløse Kropsterapi. Vælg Lene som behandler, vælg din konsultation og find en ledig tid i kalenderen."
+    : post?.excerpt ?? (page ? withFirstVisitValues(page.description, await consultationValues()) : HOME_DESCRIPTION);
+  const image = post?.image?.url ? { url: post.image.url, alt: post.image.alt || post.title } : OG_IMAGE;
   return {
     title,
     description,
-    ...(REVIEW_NOINDEX_PATHS.has(path) ? { robots: { index: false, follow: true } } : {}),
+    ...(NOINDEX_PATHS.has(path) ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: canonicalUrl(path) },
     // Metadata is merged shallowly, so openGraph and twitter must carry their own images here.
     openGraph: {
-      type: path.startsWith("uncategorized/") ? "article" : "website",
+      type: post || path.startsWith("uncategorized/") ? "article" : "website",
       url: canonicalUrl(path),
       title,
       ...(description && { description }),
-      images: [OG_IMAGE],
+      images: [image],
       locale: "da_DK",
       siteName: "Kropsterapeut Lene Ege",
     },
@@ -89,7 +88,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title,
       ...(description && { description }),
-      images: [{ url: OG_IMAGE.url, alt: OG_IMAGE.alt }],
+      images: [image],
     },
   };
 }
@@ -113,7 +112,13 @@ export default async function Page({ params }) {
     }
   }
   if (path === 'book') return <><a className="skip-link" href="#main">Spring til indhold</a><SiteHeader path="/book/" navigation={navigation} /><CookieConsent /><BookingPage /><SiteFooter /></>;
-  if (newPost) return <><a className="skip-link" href="#main">Spring til indhold</a><SiteHeader path="/blog/" navigation={navigation} /><CookieConsent /><NewBlogPost post={newPost} /><SiteFooter /></>;
+  if (newPost) {
+    const schema = articleSchema(path, {
+      headline: newPost.title, image: newPost.image?.url,
+      datePublished: newPost.publishedAt || newPost.createdAt, dateModified: newPost.updatedAt,
+    });
+    return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} /><a className="skip-link" href="#main">Spring til indhold</a><SiteHeader path="/blog/" navigation={navigation} /><CookieConsent /><NewBlogPost post={newPost} /><SiteFooter /></>;
+  }
 
   // Hero image of each page that has one; each name has an -optimized.webp next to the JPEG (see README).
   const heroImages = {
@@ -139,6 +144,7 @@ export default async function Page({ params }) {
   }
 
   let content;
+  let schema = businessSchema(path);
   if (page) {
     // These local snapshots contain the original page markup with scripts and event attributes removed.
     let html = withFirstVisitValues(await readFile(join(process.cwd(), "app", "content", page.file), "utf8"), await consultationValues());
@@ -192,7 +198,8 @@ export default async function Page({ params }) {
       try { treatmentContent = await payload.findGlobal({ slug: treatment.slug, depth: 1 }); }
       catch (error) { console.error('Payload treatment content unavailable:', error.message); }
     }
-    content = path === 'om-mig' ? <div id="Wrapper" tabIndex={-1}><AboutPage html={html} content={aboutContent} cvDefaults={widgetDefaults(aboutWidgets).map(({ id, text }) => ({ id, text }))} /></div> : path === 'priser' ? <PricingPage html={html} content={pricingContent} consultation={await consultationValues()} /> : treatment ? <TreatmentPage html={html} content={treatmentContent} defaults={treatmentDefaults(treatment)} page={treatment} extraDefaults={widgetDefaults(treatment).map(({ id, text }) => ({ id, text }))} /> : article ? <ArticlePage html={html} content={articleContent} defaults={articleDefaults(article)} /> : path === 'kontakt' ? <ContactPage html={html} content={widgetContent} /> : widgetPage ? <WidgetPage html={html} page={widgetPage} content={widgetContent} defaults={widgetDefaults(widgetPage).map(({ id, text }) => ({ id, text }))} /> : articleListing ? <ArticleListing html={html} articles={articleListing} newPosts={newPosts} /> : <div id="Wrapper" tabIndex={-1} dangerouslySetInnerHTML={{ __html: html }} />;
+    if (treatment) schema = breadcrumbSchema(path, treatmentContent?.heroTitle?.trim() || page.title.split(" | ")[0]);
+    content = path === 'om-mig' ? <div id="Wrapper" tabIndex={-1}><AboutPage html={html} content={aboutContent} cvDefaults={widgetDefaults(aboutWidgets).map(({ id, text }) => ({ id, text }))} /></div> : path === 'priser' ? <PricingPage html={html} content={pricingContent} consultation={await consultationValues()} /> : treatment ? <TreatmentPage html={html} content={treatmentContent} defaults={treatmentDefaults(treatment)} page={treatment} extraDefaults={widgetDefaults(treatment).map(({ id, text }) => ({ id, text }))} /> : article ? <ArticlePage path={path} html={html} content={articleContent} defaults={articleDefaults(article)} /> : path === 'kontakt' ? <ContactPage html={html} content={widgetContent} /> : widgetPage ? <WidgetPage html={html} page={widgetPage} content={widgetContent} defaults={widgetDefaults(widgetPage).map(({ id, text }) => ({ id, text }))} /> : articleListing ? <ArticleListing html={html} articles={articleListing} newPosts={newPosts} /> : <div id="Wrapper" tabIndex={-1} dangerouslySetInnerHTML={{ __html: html }} />;
   } else {
     let intro = { heading: introDefaults.heading, ...Object.fromEntries(introDefaults.paragraphs.map((text, i) => [`paragraph${i + 1}`, text])) };
     if (payload) {
@@ -220,10 +227,10 @@ export default async function Page({ params }) {
       <a className="skip-link" href={page ? "#Wrapper" : "#main"}>Spring til indhold</a>
       <SiteHeader path={path ? `/${path}/` : "/"} navigation={navigation} />
       <CookieConsent />
-      {businessSchema(path) && (
+      {schema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(businessSchema(path)) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
         />
       )}
       {content}

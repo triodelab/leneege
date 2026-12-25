@@ -1,7 +1,7 @@
 // Validate a running build against the saved WordPress URL inventory.
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { REVIEW_NOINDEX_PATHS } from "../app/indexing.js";
+import { NOINDEX_PATHS, REVIEW_NOINDEX_PATHS } from "../app/indexing.js";
 
 const args = process.argv.slice(2);
 const origin = new URL(args.find((arg) => !arg.startsWith("--")) || "http://localhost:3000");
@@ -15,25 +15,27 @@ const legacy = JSON.parse(await readFile(new URL("../migration/wordpress-page-pa
 const media = JSON.parse(await readFile(new URL("../migration/legacy-media-inventory.json", import.meta.url), "utf8"));
 const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)].map((match) => match[1].replaceAll("&amp;", "&"));
 const request = (path) => fetch(new URL(path, origin), { redirect: "manual", signal: AbortSignal.timeout(15000) });
-const routePaths = ["/", ...Object.keys(routes).map((path) => `/${path}/`)];
+const routePaths = ["/", "/book/", ...Object.keys(routes).map((path) => `/${path}/`)];
 let failures = 0;
 const fail = (message) => { console.error(`FAIL ${message}`); failures++; };
 
-for (const path of routePaths) {
+async function checkPage(path) {
   const response = await request(path);
-  if (response.status !== 200) { fail(`${path}: HTTP ${response.status}`); continue; }
+  if (response.status !== 200) { fail(`${path}: HTTP ${response.status}`); return; }
   const html = await response.text();
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
   if (canonical !== publicOrigin + path) fail(`canonical ${path}: ${canonical || "missing"}`);
   const robots = html.match(/<meta\s+name="robots"\s+content="([^"]+)"/i)?.[1] || "";
   const headerRobots = response.headers.get("x-robots-tag") || "";
-  const draft = REVIEW_NOINDEX_PATHS.has(path.replace(/^\/+|\/+$/g, ""));
+  const draft = NOINDEX_PATHS.has(path.replace(/^\/+|\/+$/g, ""));
   const shouldNoindex = mode === "nonindex" || draft;
   if (shouldNoindex && !/\bnoindex\b/i.test(robots)) fail(`robots ${path}: expected noindex, got ${robots || "missing"}`);
   if (!shouldNoindex && (!/\bindex\b/i.test(robots) || /\bnoindex\b/i.test(`${robots} ${headerRobots}`))) {
     fail(`robots ${path}: expected indexable response, got ${robots || "missing"} ${headerRobots}`.trim());
   }
 }
+
+for (const path of routePaths) await checkPage(path);
 
 const robotsResponse = await request("/robots.txt");
 const robotsText = await robotsResponse.text();
@@ -45,14 +47,24 @@ const sitemapResponse = await request("/sitemap.xml");
 const sitemap = new Set(locs(await sitemapResponse.text()));
 if (sitemapResponse.status !== 200) fail(`sitemap.xml: HTTP ${sitemapResponse.status}`);
 const expected = mode === "production"
-  ? new Set(routePaths.filter((path) => !REVIEW_NOINDEX_PATHS.has(path.replace(/^\/+|\/+$/g, ""))).map((path) => publicOrigin + path))
+  ? new Set(routePaths.filter((path) => !NOINDEX_PATHS.has(path.replace(/^\/+|\/+$/g, ""))).map((path) => publicOrigin + path))
   : new Set();
 for (const url of expected) if (!sitemap.has(url)) fail(`missing from sitemap: ${url}`);
-for (const url of sitemap) if (!expected.has(url)) fail(`unexpected sitemap URL: ${url}`);
+for (const url of sitemap) {
+  if (expected.has(url)) continue;
+  const path = url.slice(publicOrigin.length);
+  if (mode === "production" && url.startsWith(publicOrigin) && /^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(path)) {
+    await checkPage(path);
+  } else fail(`unexpected sitemap URL: ${url}`);
+}
 
 const redirects = new Map([
   ...["/wp-sitemap.xml", "/wp-sitemap-posts-post-1.xml", "/wp-sitemap-posts-page-1.xml", "/wp-sitemap-taxonomies-category-1.xml", "/wp-sitemap-users-1.xml"].map((path) => [path, "/sitemap.xml"]),
-  ["/book-en-tid/", "https://vanloese-kropsterapi.planway.com/"],
+  ["/book-en-tid/", "/book/"],
+  ["/ydelser/traumaterapi/", "/ydelser/traumeterapi/"],
+  ["/es/ydelser/traumaterapi/", "/ydelser/traumeterapi/"],
+  ["/es/services/", "/ydelser/"],
+  ["/ar/contact/", "/kontakt/"],
   ["/ydelser/sportbehandling/", "/ydelser/"],
 ]);
 for (const [path, destination] of redirects) {
