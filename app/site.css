@@ -637,3 +637,29 @@ body.home .elementor-71 > .elementor-top-section.elementor-element-d786789 { bac
 /* The booking page has no hero, so leave room for the fixed navigation. */
 #Wrapper:has(> .booking-page) { padding-top: 95px; }
 @media (max-width: 780px) { #Wrapper:has(> .booking-page) { padding-top: 70px; } }
+
+/* Keep the imported type scale independent of the semantic heading level. */
+.article-heading { font-size: 24px; line-height: 34px; font-weight: 400; letter-spacing: 0; }
+.pricing-editable .article-heading { line-height: 1; }
+.post-author-name { font: 400 16px/26px "Krona One", sans-serif; }
+.post-nav-label, .service-eyebrow { display: block; font: 400 12px/26px "Krona One", sans-serif; letter-spacing: 2px; margin-bottom: 15px; }
+@media (max-width: 959px) {
+  .article-heading { font-size: 20px; line-height: 29px; }
+  .post-author-name { font-size: 14px; line-height: 22px; }
+  .post-nav-label, .service-eyebrow { font-size: 13px; line-height: 22px; }
+}
+@media (max-width: 767px) {
+  .article-heading { font-size: 18px; line-height: 26px; }
+  .post-author-name, .post-nav-label, .service-eyebrow { font-size: 13px; line-height: 20px; }
+}
+@media (max-width: 479px) {
+  .article-heading { font-size: 14px; line-height: 20px; }
+  .post-author-name, .post-nav-label, .service-eyebrow { line-height: 19px; }
+  .post-nav-label, .service-eyebrow { letter-spacing: 1px; }
+}
+#Wrapper :is(.therapy-row-copy, .the_content_wrapper) p a[href]:not(.elementor-button) {
+  color: #205c53;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+#Wrapper :is(.therapy-row-copy, .the_content_wrapper) p a:hover { color: #66515b; }

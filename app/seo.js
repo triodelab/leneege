@@ -1,6 +1,6 @@
 export const SITE_URL = "https://leneege.com";
 
-export const HOME_DESCRIPTION = "Kropsterapi, traumeterapi og SE-terapi i Vanløse hos psykomotorisk terapeut Lene Ege. Hjælp ved stress, smerter, traumer og PTSD. Book første konsultation.";
+export const HOME_DESCRIPTION = "Jeg hedder Lene Ege og er psykomotorisk terapeut og kropsterapeut i Vanløse, København. Hos mig kan du komme med uro, smerter, stress eller traumer.";
 
 // Default social preview image (public/og-image.jpg, 1200x630). Social crawlers need an absolute URL.
 export const OG_IMAGE = {

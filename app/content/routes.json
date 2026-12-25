@@ -12,10 +12,10 @@
     "description": "Lene Eges nyeste indlæg om regulering, nervesystemet og om ubehag altid skal ændres. Psykomotorisk terapeut og kropsterapeut i Vanløse, København."
   },
   "blog": {
-    "title": "Blog om kropsterapi, stress og traumer | Lene Ege",
+    "title": "Blog om kroppen, stress og relationer | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-1298 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1298 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-1298",
     "file": "blog.html",
-    "description": "Blog om kropsterapi, stress, traumer og kroppens signaler, skrevet af psykomotorisk terapeut Lene Ege. Refleksioner fra arbejdet i klinikken i Vanløse."
+    "description": "Hvornår lytter du til kroppen? Her skriver jeg om det, jeg møder i klinikken og i mit eget liv, fra hverdagens uro til det at føle sig anderledes."
   },
   "category/uncategorized": {
     "title": "Uncategorized – Kropsterapeut Lene Ege",
@@ -24,28 +24,28 @@
     "description": "Alle blogindlæg fra Lene Ege om kropsterapi, stress, traumer og kroppens reaktioner. Skrevet af psykomotorisk terapeut i Vanløse, København."
   },
   "klinikker": {
-    "title": "Klinikker i Vanløse og Sola | Lene Ege",
+    "title": "Klinikker i Vanløse og Sola i Norge | Lene Ege",
     "bodyClass": "wp-singular page-template-default page page-id-1520 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1520 be-2661 elementor-default elementor-kit-5",
     "file": "klinikker.html",
-    "description": "Lene Ege behandler i Vanløse Kropsterapi i København og som psykomotoriker hos Limbra Sola i Norge. Se adresser, kontakt og booking for begge klinikker."
+    "description": "Du finder mig hos Vanløse Kropsterapi i København og hos Limbra Sola nær Stavanger. Her kan du se adresserne og bestille tid det sted, der passer dig."
   },
   "kontakt": {
-    "title": "Kontakt Lene Ege | Kropsterapi i Vanløse",
+    "title": "Kontakt mig i Vanløse eller Sola | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-75 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-75 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-75",
     "file": "kontakt.html",
-    "description": "Kontakt Lene Ege om kropsterapi i Vanløse eller hos Limbra i Sola. Find telefon, mail, adresse og booking for begge klinikker."
+    "description": "Er du i tvivl om, hvor du skal begynde? Ring eller skriv til mig. Her finder du telefon, mail og booking til Vanløse Kropsterapi og Limbra Sola."
   },
   "om-mig": {
-    "title": "Om Lene Ege | Kropsterapeut og traumeterapeut",
+    "title": "Psykomotorisk terapeut og kropsterapeut | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-73 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-73 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-73",
     "file": "om-mig.html",
-    "description": "Lene Ege er psykomotorisk terapeut (2011) med videreuddannelse i Somatic Experiencing, chok og traumer og åndedrætsterapi. Læs om uddannelse og tilgang."
+    "description": "Hvad har håndbold med kropsterapi at gøre? Jeg fortæller om min vej fra professionel håndbold til arbejdet som terapeut og underviser på Manuvision."
   },
   "priser": {
-    "title": "Priser | Kropsterapi hos Lene Ege",
+    "title": "Priser på kropsterapi i Vanløse | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-99 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-99 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-99",
     "file": "priser.html",
-    "description": "Første konsultation hos Lene Ege i Vanløse varer {{FIRST_VISIT_MINUTES}} minutter og koster {{FIRST_VISIT_PRICE}} kr. Se prisen på opfølgende behandling, tilskud og afbudsregler."
+    "description": "Første konsultation hos mig i Vanløse varer {{FIRST_VISIT_MINUTES}} minutter og koster {{FIRST_VISIT_PRICE}} kr. Se også, hvad en opfølgende behandling koster, og hvordan du melder afbud."
   },
   "privatlivspolitik": {
     "title": "Privatlivspolitik – Kropsterapeut Lene Ege",
@@ -54,111 +54,120 @@
     "description": "Læs om kontaktformularen, booking, kommentarer og valgfrie analysecookies hos Kropsterapeut Lene Ege. Privatlivspolitikken er under gennemgang."
   },
   "uncategorized/hvad-er-meningen-med-det-hele": {
-    "title": "Hvad er meningen med det hele? – Kropsterapeut Lene Ege",
+    "title": "Hvad er meningen med det hele? | Lene Ege",
     "bodyClass": "wp-singular post-template-default single single-post postid-1337 single-format-standard wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1337 be-2661 elementor-default elementor-kit-5",
     "file": "uncategorized--hvad-er-meningen-med-det-hele.html",
-    "description": "Hvad ønsker du dig egentlig? Et kort blogindlæg af kropsterapeut Lene Ege om at stoppe op, mærke efter og finde mening på din egen vej gennem livet."
+    "description": "Når du er på vej op ad bjerget, husker du så at stoppe op? Jeg skriver om at få øje på, hvad du selv ønsker dig, mens du er på vej.",
+    "image": "/media/leneege.com/wp-content/uploads/2023/06/IMG_7599-828x675.jpg"
   },
   "uncategorized/hvad-nu-hvis-ikke-alt-det-vi-maerker-skal-reguleres": {
-    "title": "Skal alt, vi mærker, reguleres? | Lene Ege",
+    "title": "Skal alt det, vi mærker, reguleres? | Lene Ege",
     "bodyClass": "wp-singular post-template-default single single-post postid-1483 single-format-standard wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1483 be-2661 elementor-default elementor-kit-5",
     "file": "uncategorized--hvad-nu-hvis-ikke-alt-det-vi-maerker-skal-reguleres.html",
-    "description": "Skal al uro og ubehag dæmpes? Psykomotorisk terapeut Lene Ege skriver om forskellen på regulering og kontrol, og om at kunne være i det, vi mærker."
+    "description": "Hvornår bliver regulering til kontrol? Jeg skriver om det, der sker, når vi får travlt med at dæmpe uro, før vi har lyttet til den.",
+    "image": "/media/leneege.com/wp-content/uploads/2026/09/leneege-blog-featured-image-upload-1200x675.jpg"
   },
   "uncategorized/hvem-gaar-til-kropsterapi": {
-    "title": "Hvem går til kropsterapi? – Kropsterapeut Lene Ege",
+    "title": "Hvem går til kropsterapi? | Lene Ege",
     "bodyClass": "wp-singular post-template-default single single-post postid-1347 single-format-standard wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1347 be-2661 elementor-default elementor-kit-5",
     "file": "uncategorized--hvem-gaar-til-kropsterapi.html",
-    "description": "Hvem går til kropsterapi? Kropsterapeut Lene Ege fortæller om klienter med stress, traumer og smerter, og om hvorfor nogle søger en kropslig tilgang."
+    "description": "Nogle kommer med smerter. Andre er trætte af at fortælle deres historie igen og igen. Her skriver jeg om de forskellige grunde til at søge kropsterapi.",
+    "image": "/media/leneege.com/wp-content/uploads/2022/10/terapi-1200x675.jpg"
   },
   "uncategorized/hvornaar-begynder-du-at-lytte": {
-    "title": "Hvornår begynder du at lytte? – Kropsterapeut Lene Ege",
+    "title": "Hvornår begynder du at lytte til kroppen? | Lene Ege",
     "bodyClass": "wp-singular post-template-default single single-post postid-1356 single-format-standard wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1356 be-2661 elementor-default elementor-kit-5",
     "file": "uncategorized--hvornaar-begynder-du-at-lytte.html",
-    "description": "Hvornår begynder du at lytte til kroppen? Lene Ege skriver om spændinger, stress og følelser, der viser sig i kroppen, og hvad kropsterapi kan åbne for."
+    "description": "Hvornår lægger du mærke til, at du spænder? Jeg skriver om kroppens små signaler og om at få kontakt med følelser, der kan være svære at sætte ord på.",
+    "image": "/media/leneege.com/wp-content/uploads/2022/10/bg-04-free-img-1200x675.jpg"
   },
   "uncategorized/kropsterapi-som-i-terapi": {
-    "title": "Kropsterapi- som i terapi – Kropsterapeut Lene Ege",
+    "title": "Kropsterapi – som i terapi | Lene Ege",
     "bodyClass": "wp-singular post-template-default single single-post postid-1343 single-format-standard wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1343 be-2661 elementor-default elementor-kit-5",
     "file": "uncategorized--kropsterapi-som-i-terapi.html",
-    "description": "Kropsterapi kan hjælpe dig med at rumme det, der er sket. Lene Ege skriver om at gå fra hvorfor til hvordan, og om at søge hjælp, når det bliver for svært."
+    "description": "Hvordan lever vi med det, der allerede er sket? Jeg skriver om at acceptere fortiden, finde vej videre og bede om hjælp, når det bliver svært.",
+    "image": "/media/leneege.com/wp-content/uploads/2022/10/kropsterapi-2-e1666707186181-1200x675.jpg"
   },
   "uncategorized/om-at-passe-ind": {
-    "title": "Om at passe ind… – Kropsterapeut Lene Ege",
+    "title": "Om at passe ind i sin familie | Lene Ege",
     "bodyClass": "wp-singular post-template-default single single-post postid-1327 single-format-standard wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1327 be-2661 elementor-default elementor-kit-5",
     "file": "uncategorized--om-at-passe-ind.html",
-    "description": "At føle sig anderledes end sin familie kan vække skam og skyld. Kropsterapeut Lene Ege deler sin egen oplevelse af at stå fast på den, man er."
+    "description": "Jeg kender følelsen af at være anderledes i min egen familie. Her skriver jeg om skyld, tvivl og om at turde stå ved den, jeg er.",
+    "image": "/media/leneege.com/wp-content/uploads/2023/06/IMG_7410-1200x675.jpeg"
   },
   "uncategorized/se-hinanden": {
-    "title": "Se hinanden… – Kropsterapeut Lene Ege",
+    "title": "Se hinanden – om skærme og nærvær | Lene Ege",
     "bodyClass": "wp-singular post-template-default single single-post postid-1330 single-format-standard wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1330 be-2661 elementor-default elementor-kit-5",
     "file": "uncategorized--se-hinanden.html",
-    "description": "Skærme fylder meget i vores relationer. Kropsterapeut Lene Ege skriver om at se hinanden i øjnene, læse kropssprog og genfinde ægte nærhed."
+    "description": "Hvad går vi glip af, når vi ser på skærmen, mens vi taler sammen? Jeg skriver om de små tegn, vi får øje på, når vi ser hinanden i øjnene.",
+    "image": "/media/leneege.com/wp-content/uploads/2023/06/2A044908-F76E-4CBD-82AC-6BCB4AD0A813-1200x675.jpg"
   },
   "uncategorized/stress": {
-    "title": "Stress – Kropsterapeut Lene Ege",
+    "title": "Hvordan mærkes stress i kroppen? | Lene Ege",
     "bodyClass": "wp-singular post-template-default single single-post postid-1323 single-format-standard wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1323 be-2661 elementor-default elementor-kit-5",
     "file": "uncategorized--stress.html",
-    "description": "Stress kan sætte sig som spændinger, hovedpine, uro og dårlig søvn. Kropsterapeut Lene Ege beskriver, hvordan stress mærkes i krop og i hverdagen."
+    "description": "Prøv et øjeblik at lægge mærke til dine skuldre. Her skriver jeg om spændinger og om, hvordan stress kan fylde i både hverdagen og vores relationer.",
+    "image": "/media/leneege.com/wp-content/uploads/2023/06/Lene.Ege_101udvalg-1200x675.jpg"
   },
   "uncategorized/vores-mentale-problemer-saetter-sig-i-kroppen": {
-    "title": "Mentale problemer sætter sig i kroppen | Lene Ege",
+    "title": "Når mentale problemer mærkes i kroppen | Lene Ege",
     "bodyClass": "wp-singular post-template-default single single-post postid-1345 single-format-standard wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1345 be-2661 elementor-default elementor-kit-5",
     "file": "uncategorized--vores-mentale-problemer-saetter-sig-i-kroppen.html",
-    "description": "Mange mentale udfordringer mærkes i kroppen og nervesystemet. Lene Ege skriver om at rumme det, der er sket, og om kropsterapi som en vej videre."
+    "description": "Vi tænker os ofte frem til en løsning. Hvad sker der, hvis vi også lytter til kroppen? Jeg skriver om traumer og om at rumme det, vi har oplevet.",
+    "image": "/media/leneege.com/wp-content/uploads/2022/10/Smertebehandling-2-1200x675.jpg"
   },
   "ydelser": {
-    "title": "Ydelser | Kropsterapi og traumeterapi i Vanløse",
+    "title": "Kropsterapi og traumeterapi i Vanløse | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-78 page-parent wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-78 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-78",
     "file": "ydelser.html",
-    "description": "Se alle behandlinger hos Lene Ege i Vanløse: kropsterapi ved stress og uro, smertebehandling, traumeterapi, PTSD-behandling, SE-terapi og egenterapi."
+    "description": "Hvad fylder hos dig lige nu? Her kan du læse om mit arbejde med stress, angst, smerter og traumer, om kropsterapi ved kræft og om egenterapi."
   },
   "ydelser/egenterapi": {
-    "title": "Egenterapi for terapeuter og psykologer | Lene Ege",
+    "title": "Egenterapi for terapeuter og psykologer i Vanløse | Lene Ege",
     "bodyClass": "wp-singular page-template-default page page-id-1581 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-1581 be-2661 elementor-default elementor-kit-5 elementor-page elementor-page-1581",
     "file": "ydelser--egenterapi.html",
-    "description": "Egenterapi for terapeuter, psykologer og fagpersoner, der ønsker et kropsligt funderet rum til egen proces og faglig udvikling."
+    "description": "Hvad er forskellen på egenterapi og supervision? Hos mig kan du træde ud af din faglige rolle. Vi tager udgangspunkt i dit liv og det, du mærker i kroppen."
   },
   "ydelser/kropsterapi": {
-    "title": "Kropsterapi i Vanløse, København | Lene Ege",
+    "title": "Kropsterapi i Vanløse – sådan foregår en behandling | Lene Ege",
     "bodyClass": "wp-singular page-template-default page page-id-642 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-642 be-2661 elementor-default elementor-kit-5 elementor-page elementor-page-642",
     "file": "ydelser--kropsterapi.html",
-    "description": "Kropsterapi i Vanløse ved stress, uro, søvnproblemer, spændinger og smerter. Berøring, bevægelse og åndedræt tilpasset dig. Første konsultation {{FIRST_VISIT_MINUTES}} min."
+    "description": "Vi begynder med en samtale. Jeg bruger berøring, bevægelse og åndedræt, og vi finder sammen ud af, hvad der passer dig. Første besøg varer {{FIRST_VISIT_MINUTES}} minutter."
   },
   "ydelser/ptsd-behandling": {
-    "title": "PTSD-behandling i Vanløse | Lene Ege",
+    "title": "PTSD og kompleks PTSD – kropsterapi i Vanløse | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-364 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-364 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-364",
     "file": "ydelser--ptsd-behandling.html",
-    "description": "Kropsorienteret behandling ved PTSD, kompleks PTSD og udviklingstraumer i Vanløse. Du bestemmer selv, hvad du deler. Et supplement til anden behandling."
+    "description": "Hvordan reagerer din krop i dag? Jeg fortæller om kropsterapi som supplement til anden behandling og om dansk forskning blandt veteraner med PTSD."
   },
   "ydelser/se-terapi": {
-    "title": "SE-terapi i Vanløse | Somatic Experiencing",
+    "title": "SE-terapi i Vanløse – Somatic Experiencing® | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-366 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-366 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-366",
     "file": "ydelser--se-terapi.html",
-    "description": "SE-terapi (Somatic Experiencing®) i Vanløse: kropsorienteret arbejde med chok og traumer i små doser og i dit eget tempo. Første konsultation {{FIRST_VISIT_MINUTES}} minutter."
+    "description": "Kan vi arbejde uden berøring? Ja. I SE-terapi følger vi i små skridt det, du mærker her og nu. Vi kan sidde eller stå, hvis det føles bedre for dig."
   },
   "ydelser/smertebehandling": {
-    "title": "Smertebehandling i Vanløse | Lene Ege",
+    "title": "Smertebehandling med kropsterapi i Vanløse | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-371 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-371 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-371",
     "file": "ydelser--smertebehandling.html",
-    "description": "Kropslig smertebehandling i Vanløse ved længerevarende og kroniske smerter. Nænsom berøring, bevægelse og åndedræt som supplement til lægelig behandling."
+    "description": "Hvad betyder smerterne for din hverdag? Vi ser på, hvordan du bevæger dig, og hvad der er muligt for dig. Kropsterapi kan supplere lægelig behandling."
   },
   "ydelser/traumeterapi": {
-    "title": "Traumeterapi i Vanløse | Lene Ege",
+    "title": "Traumeterapi i Vanløse – chok og traumer | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-368 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-368 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-368",
     "file": "ydelser--traumeterapi.html",
-    "description": "Traumeterapi i Vanløse med en kropslig, traumebevidst tilgang til chok og traumer. Du behøver ikke fortælle alle detaljer. Første konsultation {{FIRST_VISIT_MINUTES}} minutter."
+    "description": "Du behøver ikke fortælle mig alt, hvad der er sket. I traumeterapi kan vi begynde med det, du mærker her og nu, og gå frem i dit tempo."
   },
   "ydelser/stress-angst-og-uro": {
-    "title": "Kropsterapi ved stress, angst og uro | Lene Ege",
+    "title": "Kropsterapi ved stress, angst og uro i Vanløse | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-368 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-368 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-368",
     "file": "ydelser--stress-angst-og-uro.html",
-    "description": "Hvordan mærkes stress, angst og uro i kroppen? Læs om, hvordan Lene Ege arbejder med åndedræt, berøring og kroppens signaler i Vanløse."
+    "description": "Du kan godt vide, at du er i sikkerhed, og stadig mærke uro i kroppen. Vi undersøger, hvordan du mærker presset, og hvor dine grænser går."
   },
   "ydelser/kropsterapi-ved-kraeft": {
-    "title": "Kropsterapi ved kræft | Lene Ege",
+    "title": "Kropsterapi under og efter kræft i Vanløse | Lene Ege",
     "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-368 page-child parent-pageid-78 wp-theme-betheme wp-child-theme-leneege-betheme-navigation-v101 translera-lang-da color-custom content-brightness-light input-brightness-light style-default button-round layout-full-width if-zoom no-content-padding no-shadows is-elementor header-split sticky-header sticky-tb-color ab-hide menu-link-color menuo-no-borders subheader-both-center mobile-tb-center mobile-side-slide mobile-mini-mr-lc tablet-sticky mobile-sticky mobile-header-mini tr-menu be-page-368 be-2661 elementor-default elementor-template-full-width elementor-kit-5 elementor-page elementor-page-368",
     "file": "ydelser--kropsterapi-ved-kraeft.html",
-    "description": "Læs om kropsterapi under og efter et kræftforløb. Lene Ege fortæller, hvordan en behandling i Vanløse kan tilpasses din situation og dine grænser."
+    "description": "Ingen dage er ens i et kræftforløb. Vi begynder med at mærke efter, hvad din krop kan i dag. Kropsterapi er et supplement til din lægelige behandling."
   }
 }

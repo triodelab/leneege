@@ -7,8 +7,8 @@ import { SITE_URL, HOME_DESCRIPTION, isIndexableEnvironment } from "../seo";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  robots: { index: isIndexableEnvironment(), follow: isIndexableEnvironment() },
-  title: "Kropsterapi i Vanløse | Lene Ege",
+  robots: { index: isIndexableEnvironment(), follow: isIndexableEnvironment(), "max-image-preview": "large" },
+  title: "Kropsterapi i Vanløse, København | Lene Ege",
   description: HOME_DESCRIPTION,
   // Google shows favicons only for square icons in multiples of 48 px, so the 192x192 file replaces the old 32x32 one.
   icons: {

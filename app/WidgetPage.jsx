@@ -11,7 +11,15 @@ export default function WidgetPage({ html, page, content = {}, defaults = [], vi
     if (hasClass(node, 'leneege-page-title-overlay')) overlayTitle = node;
     if (node.attribs?.id === 'Subheader') walk([node], (child) => { if (hasClass(child, 'title')) subheaderTitle = child; });
   });
+  let cardTitle;
   for (const widget of getWidgets(nodes, page)) {
+    if (widget.type === 'card') cardTitle = widget;
+    if (widget.type === 'button' && cardTitle) {
+      const title = content[`widget${cardTitle.id}Title`]?.trim() || cardTitle.label;
+      const label = content[`widget${widget.id}Label`]?.trim() || widget.label;
+      widget.link.attribs['aria-label'] = `${buttonLabel(label)} – ${title}`;
+      cardTitle = null;
+    }
     const prefix = `widget${widget.id}`, original = defaults.find((item) => item.id === widget.id);
     if (widget.type === 'text') replacements.set(widget.container, { field: `${prefix}Text`, kind: 'text', original: original?.text });
     if (widget.title && widget.type === 'card') replacements.set(widget.title, { field: `${prefix}Title`, kind: 'title' });

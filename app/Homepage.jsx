@@ -165,7 +165,7 @@ export default function Homepage({ intro, visualPreview = false }) {
                     <div className={"elementor-widget-wrap elementor-element-populated"}>
                       <div className={"elementor-element elementor-element-aadc4f6 elementor-widget elementor-widget-text-editor"} data-id={"aadc4f6"} data-e-type={"widget"}>
                         <div className={"elementor-widget-container"}>
-                          <HomeHeading as="h6" field="servicesEyebrow" value={intro.servicesEyebrow} visualPreview={visualPreview} style={{color: "#66515B"}}>{"Ydelser"}</HomeHeading>
+                          <HomeHeading as="span" className="service-eyebrow" field="servicesEyebrow" value={intro.servicesEyebrow} visualPreview={visualPreview} style={{color: "#66515B"}}>{"Ydelser"}</HomeHeading>
                           {" "}
                         </div>
                       </div>
@@ -189,7 +189,7 @@ export default function Homepage({ intro, visualPreview = false }) {
                             <a href={homeText(intro.serviceStressLinkUrl, "/ydelser/stress-angst-og-uro/")}>
                               <img loading={"lazy"} decoding={"async"} className={"scale-with-grid"} src={homeImage(intro.serviceStressImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/kropsterapi-2-e1666707186181.jpg", alt: "kropsterapi"}).src} alt={homeImage(intro.serviceStressImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/kropsterapi-2-e1666707186181.jpg", alt: "kropsterapi"}).alt} width={"1200"} height={"1201"}  data-visual-field={visualPreview ? "serviceStressImage" : undefined} />
                               <div className={"desc"}>
-                                <HomeHeading insideLink field="serviceStressTitle" value={intro.serviceStressTitle} visualPreview={visualPreview}>Stress, angst og uro</HomeHeading>
+                                <HomeHeading insideLink id="serviceStressTitle" field="serviceStressTitle" value={intro.serviceStressTitle} visualPreview={visualPreview}>Stress, angst og uro</HomeHeading>
                                 <div className={"line"} />
                               </div>
                             </a>
@@ -205,9 +205,9 @@ export default function Homepage({ intro, visualPreview = false }) {
                       <div className={"elementor-element elementor-element-cc07ab7 elementor-align-center elementor-widget elementor-widget-button"} data-id={"cc07ab7"} data-e-type={"widget"}>
                         <div className={"elementor-widget-container"}>
                           <div className={"elementor-button-wrapper"}>
-                            <a className={"elementor-button elementor-button-link elementor-size-sm"} href={homeText(intro.serviceStressLinkUrl, "/ydelser/stress-angst-og-uro/")}>
+                            <a className={"elementor-button elementor-button-link elementor-size-sm"} aria-labelledby="serviceStressLabel serviceStressTitle" href={homeText(intro.serviceStressLinkUrl, "/ydelser/stress-angst-og-uro/")}>
                               <span className={"elementor-button-content-wrapper"}>
-                                <span className={"elementor-button-text"} data-visual-field={visualPreview ? "serviceStressLinkLabel" : undefined}>{homeText(intro.serviceStressLinkLabel, "LÆS MERE")}</span>
+                                <span className={"elementor-button-text"} id="serviceStressLabel" data-visual-field={visualPreview ? "serviceStressLinkLabel" : undefined}>{homeText(intro.serviceStressLinkLabel, "LÆS MERE")}</span>
                               </span>
                             </a>
                           </div>
@@ -223,7 +223,7 @@ export default function Homepage({ intro, visualPreview = false }) {
                             <a href={homeText(intro.servicePainLinkUrl, "/ydelser/smertebehandling/")}>
                               <img loading={"lazy"} decoding={"async"} className={"scale-with-grid"} src={homeImage(intro.servicePainImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/smerteterapi-2-e1666707380285.jpg", alt: "smerteterapi"}).src} alt={homeImage(intro.servicePainImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/smerteterapi-2-e1666707380285.jpg", alt: "smerteterapi"}).alt} width={"1200"} height={"1201"}  data-visual-field={visualPreview ? "servicePainImage" : undefined} />
                               <div className={"desc"}>
-                                <HomeHeading insideLink field="servicePainTitle" value={intro.servicePainTitle} visualPreview={visualPreview}>Smerter</HomeHeading>
+                                <HomeHeading insideLink id="servicePainTitle" field="servicePainTitle" value={intro.servicePainTitle} visualPreview={visualPreview}>Smerter</HomeHeading>
                                 <div className={"line"} />
                               </div>
                             </a>
@@ -239,9 +239,9 @@ export default function Homepage({ intro, visualPreview = false }) {
                       <div className={"elementor-element elementor-element-39a9063 elementor-align-center elementor-widget elementor-widget-button"} data-id={"39a9063"} data-e-type={"widget"}>
                         <div className={"elementor-widget-container"}>
                           <div className={"elementor-button-wrapper"}>
-                            <a className={"elementor-button elementor-button-link elementor-size-sm"} href={homeText(intro.servicePainLinkUrl, "/ydelser/smertebehandling/")}>
+                            <a className={"elementor-button elementor-button-link elementor-size-sm"} aria-labelledby="servicePainLabel servicePainTitle" href={homeText(intro.servicePainLinkUrl, "/ydelser/smertebehandling/")}>
                               <span className={"elementor-button-content-wrapper"}>
-                                <span className={"elementor-button-text"} data-visual-field={visualPreview ? "servicePainLinkLabel" : undefined}>{homeText(intro.servicePainLinkLabel, "LÆS MERE")}</span>
+                                <span className={"elementor-button-text"} id="servicePainLabel" data-visual-field={visualPreview ? "servicePainLinkLabel" : undefined}>{homeText(intro.servicePainLinkLabel, "LÆS MERE")}</span>
                               </span>
                             </a>
                           </div>
@@ -261,7 +261,7 @@ export default function Homepage({ intro, visualPreview = false }) {
                             <a href={homeText(intro.serviceTraumaLinkUrl, "/ydelser/traumeterapi/")}>
                               <img loading={"lazy"} decoding={"async"} className={"scale-with-grid"} src={homeImage(intro.serviceTraumaImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/traumeterapi-1-e1666707319702.jpg", alt: "Lene Ege under en kropsbehandling"}).src} alt={homeImage(intro.serviceTraumaImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/traumeterapi-1-e1666707319702.jpg", alt: "Lene Ege under en kropsbehandling"}).alt} width={"1200"} height={"1201"}  data-visual-field={visualPreview ? "serviceTraumaImage" : undefined} />
                               <div className={"desc"}>
-                                <HomeHeading insideLink field="serviceTraumaTitle" value={intro.serviceTraumaTitle} visualPreview={visualPreview}>Traumeterapi</HomeHeading>
+                                <HomeHeading insideLink id="serviceTraumaTitle" field="serviceTraumaTitle" value={intro.serviceTraumaTitle} visualPreview={visualPreview}>Traumeterapi</HomeHeading>
                                 <div className={"line"} />
                               </div>
                             </a>
@@ -277,9 +277,9 @@ export default function Homepage({ intro, visualPreview = false }) {
                       <div className={"elementor-element elementor-element-28a741f elementor-align-center elementor-widget elementor-widget-button"} data-id={"28a741f"} data-e-type={"widget"}>
                         <div className={"elementor-widget-container"}>
                           <div className={"elementor-button-wrapper"}>
-                            <a className={"elementor-button elementor-button-link elementor-size-sm"} href={homeText(intro.serviceTraumaLinkUrl, "/ydelser/traumeterapi/")}>
+                            <a className={"elementor-button elementor-button-link elementor-size-sm"} aria-labelledby="serviceTraumaLabel serviceTraumaTitle" href={homeText(intro.serviceTraumaLinkUrl, "/ydelser/traumeterapi/")}>
                               <span className={"elementor-button-content-wrapper"}>
-                                <span className={"elementor-button-text"} data-visual-field={visualPreview ? "serviceTraumaLinkLabel" : undefined}>{homeText(intro.serviceTraumaLinkLabel, "LÆS MERE")}</span>
+                                <span className={"elementor-button-text"} id="serviceTraumaLabel" data-visual-field={visualPreview ? "serviceTraumaLinkLabel" : undefined}>{homeText(intro.serviceTraumaLinkLabel, "LÆS MERE")}</span>
                               </span>
                             </a>
                           </div>
@@ -295,7 +295,7 @@ export default function Homepage({ intro, visualPreview = false }) {
                             <a href={homeText(intro.servicePtsdLinkUrl, "/ydelser/ptsd-behandling/")}>
                               <img loading={"lazy"} decoding={"async"} className={"scale-with-grid"} src={homeImage(intro.servicePtsdImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/PTSD-behandling-1-e1665740033509.jpg", alt: "PTSD behandling"}).src} alt={homeImage(intro.servicePtsdImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/PTSD-behandling-1-e1665740033509.jpg", alt: "PTSD behandling"}).alt} width={"1200"} height={"1201"}  data-visual-field={visualPreview ? "servicePtsdImage" : undefined} />
                               <div className={"desc"}>
-                                <HomeHeading insideLink field="servicePtsdTitle" value={intro.servicePtsdTitle} visualPreview={visualPreview}>PTSD og kompleks PTSD</HomeHeading>
+                                <HomeHeading insideLink id="servicePtsdTitle" field="servicePtsdTitle" value={intro.servicePtsdTitle} visualPreview={visualPreview}>PTSD og kompleks PTSD</HomeHeading>
                                 <div className={"line"} />
                               </div>
                             </a>
@@ -311,9 +311,9 @@ export default function Homepage({ intro, visualPreview = false }) {
                       <div className={"elementor-element elementor-element-75b6aa3 elementor-align-center elementor-widget elementor-widget-button"} data-id={"75b6aa3"} data-e-type={"widget"}>
                         <div className={"elementor-widget-container"}>
                           <div className={"elementor-button-wrapper"}>
-                            <a className={"elementor-button elementor-button-link elementor-size-sm"} href={homeText(intro.servicePtsdLinkUrl, "/ydelser/ptsd-behandling/")}>
+                            <a className={"elementor-button elementor-button-link elementor-size-sm"} aria-labelledby="servicePtsdLabel servicePtsdTitle" href={homeText(intro.servicePtsdLinkUrl, "/ydelser/ptsd-behandling/")}>
                               <span className={"elementor-button-content-wrapper"}>
-                                <span className={"elementor-button-text"} data-visual-field={visualPreview ? "servicePtsdLinkLabel" : undefined}>{homeText(intro.servicePtsdLinkLabel, "LÆS MERE")}</span>
+                                <span className={"elementor-button-text"} id="servicePtsdLabel" data-visual-field={visualPreview ? "servicePtsdLinkLabel" : undefined}>{homeText(intro.servicePtsdLinkLabel, "LÆS MERE")}</span>
                               </span>
                             </a>
                           </div>
@@ -333,7 +333,7 @@ export default function Homepage({ intro, visualPreview = false }) {
                             <a href={homeText(intro.serviceSeLinkUrl, "/ydelser/se-terapi/")}>
                               <img loading={"lazy"} decoding={"async"} className={"scale-with-grid"} src={homeImage(intro.serviceSeImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/Traumebehandling-2-2-e1666706998529.jpg", alt: "Traumebehandling 2"}).src} alt={homeImage(intro.serviceSeImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/Traumebehandling-2-2-e1666706998529.jpg", alt: "Traumebehandling 2"}).alt} width={"1200"} height={"1201"}  data-visual-field={visualPreview ? "serviceSeImage" : undefined} />
                               <div className={"desc"}>
-                                <HomeHeading insideLink field="serviceSeTitle" value={intro.serviceSeTitle} visualPreview={visualPreview}>SE-terapi</HomeHeading>
+                                <HomeHeading insideLink id="serviceSeTitle" field="serviceSeTitle" value={intro.serviceSeTitle} visualPreview={visualPreview}>SE-terapi</HomeHeading>
                                 <div className={"line"} />
                               </div>
                             </a>
@@ -349,9 +349,9 @@ export default function Homepage({ intro, visualPreview = false }) {
                       <div className={"elementor-element elementor-element-79ed293 elementor-align-center elementor-widget elementor-widget-button"} data-id={"79ed293"} data-e-type={"widget"}>
                         <div className={"elementor-widget-container"}>
                           <div className={"elementor-button-wrapper"}>
-                            <a className={"elementor-button elementor-button-link elementor-size-sm"} href={homeText(intro.serviceSeLinkUrl, "/ydelser/se-terapi/")}>
+                            <a className={"elementor-button elementor-button-link elementor-size-sm"} aria-labelledby="serviceSeLabel serviceSeTitle" href={homeText(intro.serviceSeLinkUrl, "/ydelser/se-terapi/")}>
                               <span className={"elementor-button-content-wrapper"}>
-                                <span className={"elementor-button-text"} data-visual-field={visualPreview ? "serviceSeLinkLabel" : undefined}>{homeText(intro.serviceSeLinkLabel, "LÆS MERE")}</span>
+                                <span className={"elementor-button-text"} id="serviceSeLabel" data-visual-field={visualPreview ? "serviceSeLinkLabel" : undefined}>{homeText(intro.serviceSeLinkLabel, "LÆS MERE")}</span>
                               </span>
                             </a>
                           </div>
@@ -367,7 +367,7 @@ export default function Homepage({ intro, visualPreview = false }) {
                             <a href={homeText(intro.serviceTherapistsLinkUrl, "/ydelser/kropsterapi-ved-kraeft/")}>
                               <img loading={"lazy"} decoding={"async"} className={"scale-with-grid"} src={homeImage(intro.serviceTherapistsImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/traumeterapi-1-e1666707319702.jpg", alt: "Lene Ege under en kropsbehandling"}).src} alt={homeImage(intro.serviceTherapistsImage, {src: "/media/leneege.com/wp-content/uploads/2022/10/traumeterapi-1-e1666707319702.jpg", alt: "Lene Ege under en kropsbehandling"}).alt} width={"1200"} height={"1201"}  data-visual-field={visualPreview ? "serviceTherapistsImage" : undefined} />
                               <div className={"desc"}>
-                                <HomeHeading insideLink field="serviceTherapistsTitle" value={intro.serviceTherapistsTitle} visualPreview={visualPreview}>Kropsterapi ved kræft</HomeHeading>
+                                <HomeHeading insideLink id="serviceTherapistsTitle" field="serviceTherapistsTitle" value={intro.serviceTherapistsTitle} visualPreview={visualPreview}>Kropsterapi ved kræft</HomeHeading>
                                 <div className={"line"} />
                               </div>
                             </a>
@@ -383,9 +383,9 @@ export default function Homepage({ intro, visualPreview = false }) {
                       <div className={"elementor-element elementor-element-618ab7f elementor-align-center elementor-widget elementor-widget-button"} data-id={"618ab7f"} data-e-type={"widget"}>
                         <div className={"elementor-widget-container"}>
                           <div className={"elementor-button-wrapper"}>
-                            <a className={"elementor-button elementor-button-link elementor-size-sm"} href={homeText(intro.serviceTherapistsLinkUrl, "/ydelser/kropsterapi-ved-kraeft/")}>
+                            <a className={"elementor-button elementor-button-link elementor-size-sm"} aria-labelledby="serviceTherapistsLabel serviceTherapistsTitle" href={homeText(intro.serviceTherapistsLinkUrl, "/ydelser/kropsterapi-ved-kraeft/")}>
                               <span className={"elementor-button-content-wrapper"}>
-                                <span className={"elementor-button-text"} data-visual-field={visualPreview ? "serviceTherapistsLinkLabel" : undefined}>{homeText(intro.serviceTherapistsLinkLabel, "LÆS MERE")}</span>
+                                <span className={"elementor-button-text"} id="serviceTherapistsLabel" data-visual-field={visualPreview ? "serviceTherapistsLinkLabel" : undefined}>{homeText(intro.serviceTherapistsLinkLabel, "LÆS MERE")}</span>
                               </span>
                             </a>
                           </div>

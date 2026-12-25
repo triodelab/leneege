@@ -1,5 +1,6 @@
 import { htmlToDOM, domToReact, attributesToProps } from 'html-react-parser';
 import EditableRichText, { hasRichText } from './EditableRichText';
+import { prepareBlogMarkup } from './blog-markup';
 import { articleSchema, serializeJsonLd } from '../lib/business-schema';
 
 const has = (node, name) => (node.attribs?.class || '').split(/\s+/).includes(name);
@@ -7,6 +8,7 @@ function walk(nodes, visit) { for (const node of nodes || []) { visit(node); wal
 
 export default function ArticlePage({ html, content = {}, defaults, visualPreview = false, path }) {
   const nodes = htmlToDOM(html.replaceAll('https://vanloese-kropsterapi.planway.com/', '/book/'));
+  if (path?.startsWith('uncategorized/')) prepareBlogMarkup(nodes);
   let body, title, image, imageLink, datePublished;
   walk(nodes, (node) => {
     if (node.name === 'time' && node.attribs.itemprop === 'datePublished') datePublished = node.attribs.datetime;
@@ -29,7 +31,7 @@ export default function ArticlePage({ html, content = {}, defaults, visualPrevie
       const Tag = node.name;
       return <Tag {...attributesToProps(node.attribs)} data-visual-field={visualPreview ? 'articleTitle' : undefined}>{content.articleTitle?.trim() || domToReact(node.children)}</Tag>;
     }
-    if (node === imageLink && content.featuredImage?.url) return <a {...attributesToProps(node.attribs)} href={content.featuredImage.url}>{domToReact(node.children, options)}</a>;
+    if (node === imageLink && content.featuredImage?.url) return <a {...attributesToProps(node.attribs)} href={content.featuredImage.url} aria-label={`Vis større billede – ${headline}`}>{domToReact(node.children, options)}</a>;
     if (node === image && (content.featuredImage?.url || visualPreview)) {
       const source = content.featuredImage;
       return <img {...attributesToProps(node.attribs)} src={source?.url || node.attribs.src} srcSet={source?.url ? undefined : node.attribs.srcset} alt={source?.alt || node.attribs.alt || ''} width={source?.width || node.attribs.width} height={source?.height || node.attribs.height} data-visual-field={visualPreview ? 'featuredImage' : undefined} />;
